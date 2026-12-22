@@ -1,6 +1,8 @@
 # Diseño
 ## Acciones en cola (como Diner Dash)
 Cada toque añade una acción a una cola FIFO (máximo 6), con un marcador numerado en el suelo.
+Solo responden los sitios con acción: clientes, mesas/camas/mostradores/camillas (también vacíos: el personaje va
+allí y no hace nada) y puestos (barra, estantes, yunque, mostrador). Tocar el suelo no hace nada.
 Al llegar a cada punto, si hay algo que hacer y se puede, lo hace; si no, pasa a la siguiente.
 Si un cliente se va, se quitan las acciones que eran para él.
 El botón "Cancelar" del marcador borra todas las acciones pendientes (y la selección de cliente): el personaje se

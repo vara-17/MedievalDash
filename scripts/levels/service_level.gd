@@ -127,7 +127,11 @@ func _on_tap(p: Vector2) -> void:
 		if p.distance_to(c.position) <= TAP_RADIUS or c.spot.tap_rect().has_point(p):
 			staff.add_action(c.spot.staff_position(), _try_serve.bind(c), c)
 			return
-	staff.add_action(p)
+	# Un sitio sin cliente (mesa vacía...): va allí sin hacer nada. El suelo no responde.
+	for s in spots:
+		if s.tap_rect().has_point(p):
+			staff.add_action(s.staff_position())
+			return
 
 
 # Al llegar al sitio del cliente: si sigue ahí, la subclase decide qué hacer.
@@ -211,6 +215,7 @@ func _can_select(_c: ServiceCustomer) -> bool:
 
 
 # Si el toque es sobre un puesto, añade la acción de ir allí y devuelve true.
+# Solo hay acciones en puestos, sitios y clientes; tocar el suelo no hace nada.
 func _tap_station(_p: Vector2) -> bool:
 	return false
 
