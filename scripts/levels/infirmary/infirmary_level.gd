@@ -9,8 +9,6 @@ extends ServiceLevel
 
 const DESK_POS := Vector2(110, 110)
 const HEALER_START := Vector2(200, 200)
-const SHELF_X := 580.0
-const SHELF_ROWS := [95, 185, 275]
 # Posición de las camillas según cuántas hay.
 const STRETCHER_LAYOUTS := {
 	1: [Vector2(320, 200)],
@@ -20,7 +18,6 @@ const STRETCHER_LAYOUTS := {
 }
 
 var desk: FrontDesk
-var shelves: Array[Rack] = []
 
 
 func _create_staff() -> Staff:
@@ -48,30 +45,13 @@ func _create_spots() -> Array[Spot]:
 
 
 # Medicinas del nivel: las que pide algún cliente, en orden de aparición.
-func _medicines() -> Array:
+func _rack_items() -> Array:
 	var items: Array = []
 	for data in config["customers"]:
 		var item := str(data["item"])
 		if not items.has(item):
 			items.append(item)
 	return items
-
-
-func _setup_stations() -> void:
-	var items := _medicines()
-	for i in mini(items.size(), SHELF_ROWS.size()):
-		var r := Rack.new()
-		r.item = str(items[i])
-		r.item_name = str(venue["items"][r.item]["name"])
-		r.position = Vector2(SHELF_X, SHELF_ROWS[i])
-		add_child(r)
-		shelves.append(r)
-
-
-func _teardown_stations() -> void:
-	for r in shelves:
-		r.queue_free()
-	shelves.clear()
 
 
 func _create_customer(data: Dictionary) -> ServiceCustomer:
@@ -106,10 +86,6 @@ func _can_select(c: ServiceCustomer) -> bool:
 
 
 func _tap_station(p: Vector2) -> bool:
-	for r in shelves:
-		if r.contains_point(p):
-			staff.add_action(r.staff_position(), _take_from_shelf.bind(r))
-			return true
 	var front := _at_desk()
 	var on_buyer := front != null and not front.treat and p.distance_to(front.position) <= TAP_RADIUS
 	if desk.contains_point(p) or on_buyer:
@@ -118,7 +94,7 @@ func _tap_station(p: Vector2) -> bool:
 	return false
 
 
-func _take_from_shelf(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> void:
 	(staff as Healer).carrying = r.item
 
 

@@ -1,0 +1,8 @@
+{
+  "regular": [
+    {"up_to": 6, "percent": 70},
+    {"up_to": 9, "percent": 80},
+    {"up_to": 10, "percent": 90}
+  ],
+  "expert": {"base": 200, "per_venue": 10, "per_level": 2}
+}

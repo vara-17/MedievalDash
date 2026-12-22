@@ -6,14 +6,9 @@ extends ServiceLevel
 # Si quieren reparar, el herrero recoge el objeto roto, lo lleva al yunque,
 # lo recoge arreglado y se lo devuelve. Cobra según los precios del escenario.
 
-const COUNTER_ROWS := {2: [140, 260], 3: [110, 200, 290], 4: [75, 155, 235, 315]}
-const COUNTER_X := 252.0
-const RACK_X := 590.0
-const RACK_ROWS := [95, 185, 275]
 const ANVIL_POS := Vector2(430, 120)
 const SMITH_START := Vector2(330, 200)
 
-var racks: Array[Rack] = []
 var anvil: Anvil
 
 
@@ -32,17 +27,12 @@ func _create_stations() -> void:
 
 
 func _create_spots() -> Array[Spot]:
-	var result: Array[Spot] = []
-	for y in COUNTER_ROWS.get(int(config["counters"]), COUNTER_ROWS[3]):
-		var c := Counter.new()
-		c.position = Vector2(COUNTER_X, y)
-		result.append(c)
-	return result
+	return Counter.create_column(int(config["counters"]))
 
 
 # Objetos a la venta en este nivel: los que algún cliente viene a comprar,
 # en orden de aparición.
-func _items_for_sale() -> Array:
+func _rack_items() -> Array:
 	var items: Array = []
 	for data in config["customers"]:
 		var item := str(data["item"])
@@ -52,21 +42,7 @@ func _items_for_sale() -> Array:
 
 
 func _setup_stations() -> void:
-	var items := _items_for_sale()
-	for i in mini(items.size(), RACK_ROWS.size()):
-		var r := Rack.new()
-		r.item = str(items[i])
-		r.item_name = str(venue["items"][r.item]["name"])
-		r.position = Vector2(RACK_X, RACK_ROWS[i])
-		add_child(r)
-		racks.append(r)
 	anvil.repair_time = float(config["repair_time"])
-
-
-func _teardown_stations() -> void:
-	for r in racks:
-		r.queue_free()
-	racks.clear()
 
 
 func _create_customer(data: Dictionary) -> ServiceCustomer:
@@ -78,10 +54,6 @@ func _create_customer(data: Dictionary) -> ServiceCustomer:
 
 
 func _tap_station(p: Vector2) -> bool:
-	for r in racks:
-		if r.contains_point(p):
-			staff.add_action(r.staff_position(), _take_from_rack.bind(r))
-			return true
 	if anvil.contains_point(p):
 		staff.add_action(anvil.smith_position(), _use_anvil)
 		return true

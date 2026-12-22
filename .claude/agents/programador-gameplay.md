@@ -15,20 +15,21 @@ Antes de empezar lee `CLAUDE.md`, `docs/DISENO.md` y los scripts que vayas a toc
   Las subclases rellenan `_setup`, `_teardown`, `_tick`, `_on_tap` y `_draw_scene`.
 - `service_level.gd` (ServiceLevel): lo común de atender clientes: llegada por la puerta, cola, selección y envío a un sitio.
   Las subclases sobrescriben: `_create_staff`, `_staff_start`, `_create_stations`, `_create_spots`, `_setup_stations`,
-  `_teardown_stations`, `_create_customer`, `_can_select`, `_tap_station`, `_serve`, `_forget_customer`, `_on_customer_gone`.
+  `_teardown_stations`, `_rack_items`, `_rack_label`, `_take_from_rack`, `_create_customer`, `_can_select`, `_tap_station`, `_serve`, `_forget_customer`, `_on_customer_gone`.
 - `service_customer.gd` (ServiceCustomer): cliente con paciencia; señal `left(who, paid)`.
   Puntos de extensión: `_on_arrived`, `_tick_at_spot`, `_shows_patience`, `_hint_text`, `_draw_extra`.
 - `staff.gd` (Staff): quien atiende. Cola de acciones FIFO (máx. 6) con `add_action(pos, callback, about)`, `work(segundos, al_terminar)`,
   `clear_actions()` y `cancel_actions_about(cliente)`.
 - `spot.gd` (Spot): sitio donde se coloca un cliente (mesa, cama, camilla...): `accepts`, `tap_rect`, `customer_position`, `staff_position`.
-- `rack.gd` (Rack): estante de objetos.
-- Una subcarpeta por tipo de escenario: `tavern/`, `armory/`, `inn/`, `infirmary/`. Mira el más parecido antes de escribir uno nuevo.
+- `rack.gd` (Rack): estante de objetos. ServiceLevel los crea y atiende sus toques; la subclase solo dice cuáles hay y qué pasa al coger uno.
+- `counter.gd` (Counter): mostrador, un Spot; `Counter.create_column(n)` los coloca. `shopper.gd` (Shopper): cliente que espera en él lo que pide.
+- Una subcarpeta por tipo de escenario: `tavern/`, `armory/`, `inn/`, `infirmary/`, `bakery/`, `stable/`, `alchemy/`. Mira el más parecido antes de escribir uno nuevo.
 
 ## Escenario nuevo, paso a paso
 1. Subclase de ServiceLevel (o de Level si no es de atender clientes) en `scripts/levels/<tipo>/`, con sus clientes, sitios y personaje.
 2. Regístrala en `gameplays` de `scripts/node_2d.gd`.
-3. Añade el escenario en `data/venues.json` con `"gameplay": "<tipo>"` y sus 7 niveles (easy ×3, medium ×2, hard, extreme).
-4. Enseña al bot de `tools/balance_levels.gd` a jugarlo: una función como `_tavern`/`_inn` en `_bot_step` y su caso en `_possible`.
+3. Añade el escenario en `data/venues.json` con `"gameplay": "<tipo>"` y `"levels": []`; sus 15 niveles se crean con `tools/generate_levels.gd` a partir de una entrada nueva en `tools/level_specs.json`.
+4. Enseña al jugador automático (`tools/level_bot.gd`) a jugarlo: una función como `_tavern`/`_inn` en `_bot_step` y su caso en `possible`.
 5. Describe el ciclo del cliente en `docs/DISENO.md`.
 
 ## Reglas del proyecto (obligatorias)

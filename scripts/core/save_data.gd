@@ -115,7 +115,3 @@ static func _to_ints(values: Array) -> Array:
 	for v in values:
 		result.append(int(v))
 	return result
-
-
-func is_unlocked(venue: String, index: int) -> bool:
-	return index == 0 or get_stars(venue, index - 1) > 0

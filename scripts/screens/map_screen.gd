@@ -2,8 +2,8 @@ class_name MapScreen
 extends Node2D
 
 # Mapa del reino: un edificio por escenario (taberna, armería...), unidos por un
-# camino. Cada escenario se desbloquea con un 75% de las estrellas de todos los
-# anteriores (VenueCatalog). Arriba, las estrellas conseguidas en total.
+# camino. Cada escenario se abre con las estrellas que pide su primer nivel
+# (VenueCatalog). Arriba, las estrellas conseguidas en total.
 # Al tocar un escenario disponible emite venue_pressed con su índice.
 # Arriba a la derecha muestra quién juega y el botón de sesión (account_pressed).
 
@@ -20,10 +20,11 @@ const PLAQUE_OFFSET := Vector2(26, -46)
 const HIT_RECT := Rect2(-65, -48, 130, 124)
 const LOCKED_TINT := Color(0.45, 0.45, 0.5)
 const ROAD_STEP := 12.0
-const ROAD_BEND := 50.0
+const ROAD_BEND := 24.0
 const TREES := [
-	Vector2(40, 90), Vector2(80, 300), Vector2(330, 80), Vector2(200, 330),
-	Vector2(610, 175), Vector2(560, 90), Vector2(440, 330), Vector2(40, 200),
+	Vector2(158, 72), Vector2(322, 70), Vector2(484, 74), Vector2(30, 222),
+	Vector2(52, 300), Vector2(612, 226), Vector2(588, 306), Vector2(240, 342),
+	Vector2(400, 342), Vector2(22, 344),
 ]
 const TUFT_COUNT := 70
 const TUFT_SEED := 7
@@ -108,7 +109,7 @@ func _draw_top_bar(width: float) -> void:
 	draw_rect(Rect2(0, TOP_BAR_HEIGHT - 3, width, 3), palette["K"])
 	draw_string(font, Vector2(14, 27), "Mapa del reino", HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.MEDIUM, palette["Y"])
 	UiDraw.small_star(self, TOTAL_STAR_POS, true)
-	var total := "%d/%d" % [VenueCatalog.earned_stars(venues, 0, venues.size(), save), VenueCatalog.max_stars(venues, 0, venues.size())]
+	var total := "%d/%d" % [VenueCatalog.earned_stars(venues, save), VenueCatalog.max_stars(venues)]
 	UiDraw.text(self, TOTAL_STAR_POS + Vector2(12, 7), total, UiDraw.MEDIUM, palette["W"])
 	_draw_account(font)
 
@@ -141,6 +142,7 @@ func _draw_venue(index: int) -> void:
 	var pos := _venue_pos(index)
 	var unlocked := is_unlocked(index)
 	var tint := Color.WHITE if unlocked else LOCKED_TINT
+	var text_color: Color = palette["K"] if unlocked else palette["Z"]
 	var roof := str(venue["roof"])
 	if not house_texs.has(roof):
 		house_texs[roof] = SpriteFactory.make("house", {"X": palette[roof]})
@@ -155,7 +157,7 @@ func _draw_venue(index: int) -> void:
 	var card := Rect2(pos + CARD_OFFSET, CARD_SIZE)
 	draw_rect(card, palette["K"])
 	draw_rect(card.grow(-2), palette["L"] * tint)
-	draw_string(font, card.position + Vector2(0, 21), str(venue["name"]), HORIZONTAL_ALIGNMENT_CENTER, card.size.x, UiDraw.MEDIUM, palette["K"])
+	draw_string(font, card.position + Vector2(0, 21), str(venue["name"]), HORIZONTAL_ALIGNMENT_CENTER, card.size.x, UiDraw.MEDIUM, text_color)
 	var level_count: int = venue["levels"].size()
 	if unlocked and level_count == 0:
 		draw_string(font, card.position + Vector2(0, 37), "Próximamente", HORIZONTAL_ALIGNMENT_CENTER, card.size.x, UiDraw.SMALL, palette["D"])
@@ -163,11 +165,11 @@ func _draw_venue(index: int) -> void:
 	# Abierto: estrellas del escenario. Cerrado: estrellas que hacen falta en total.
 	var stars := "%d/%d" % [save.total_stars(str(venue["id"])), level_count * VenueCatalog.STARS_PER_LEVEL]
 	if not unlocked:
-		stars = "Necesitas %d" % VenueCatalog.stars_needed(venues, index)
+		stars = "Necesitas %d" % VenueCatalog.stars_needed(venues, index, 0)
 	var text_w := font.get_string_size(stars, HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.SMALL).x
 	var center := card.position + Vector2((card.size.x - text_w - 14) / 2.0 + 6, 33)
 	UiDraw.small_star(self, center, unlocked)
-	draw_string(font, center + Vector2(12, 4), stars, HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.SMALL, palette["K"])
+	draw_string(font, center + Vector2(12, 4), stars, HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.SMALL, text_color)
 
 
 func _icon(sprite_name: String) -> Texture2D:

@@ -17,11 +17,11 @@ Juego móvil 2D pixel art estilo Diner Dash. Niveles cortos de servir a clientes
   - art/ sprites en texto, SpriteFactory y decorados (fondo, portada)
   - ui/ piezas de interfaz comunes (UiDraw)
   - screens/ una por pantalla: login, mapa, niveles, resultado
-  - levels/ jugabilidad: level.gd es la base (tiempo, puntos, marcador); service_level.gd, service_customer.gd, spot.gd, staff.gd y rack.gd son lo común de atender clientes (cola, sitios, quien atiende, estantes); una subcarpeta por tipo de escenario (tavern/, armory/, inn/, infirmary/)
+  - levels/ jugabilidad: level.gd es la base (tiempo, puntos, marcador); service_level.gd, service_customer.gd, shopper.gd, spot.gd, counter.gd, staff.gd y rack.gd son lo común de atender clientes (cola, sitios, mostradores, quien atiende, estantes); una subcarpeta por tipo de escenario (tavern/, armory/, inn/, infirmary/, bakery/, stable/, alchemy/)
 - assets/sprites, assets/audio, assets/fonts (Pixelify Sans, licencia OFL en OFL.txt)
-- data/ escenarios y niveles (venues.json) y config en JSON
+- data/ escenarios y niveles (venues.json), reglas de desbloqueo (unlocks.json) y config en JSON
 - docs/ diseño (DISENO.md) y estado del proyecto (ESTADO.md)
-- tools/ scripts de apoyo: generar assets, medir la dificultad de los niveles (balance_levels.gd) y ver los sprites como PNG (preview_sprites.gd)
+- tools/ scripts de apoyo: crear los niveles (generate_levels.gd, con los parámetros de level_specs.json), medir su dificultad (balance_levels.gd), el jugador automático que usan los dos (level_bot.gd) y ver los sprites como PNG (preview_sprites.gd)
 - addons/ y plugins/ plugin de Google Sign-In (Godot y fuente Android)
 - .claude/agents/ agentes del proyecto: programador-gameplay, balanceador-niveles, artista-pixel, revisor y probador-android
 

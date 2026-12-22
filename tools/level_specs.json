@@ -1,0 +1,90 @@
+{
+  "difficulty": ["easy", "easy", "easy", "easy", "easy", "medium", "medium", "medium", "hard", "hard", "hard", "extreme", "extreme", "extreme", "extreme"],
+  "seconds": [70, 78, 86, 96, 108, 120, 138, 156, 174, 192, 210, 234, 254, 274, 294],
+  "gap": [1.4, 1.3, 1.2, 1.15, 1.1, 1.06, 1.03, 1.0, 0.98, 0.96, 0.94, 0.92, 0.91, 0.9, 0.88],
+  "queue_patience": [30, 30, 30, 30, 28, 28, 28, 27, 26, 26, 25, 24, 24, 23, 22],
+  "venues": {
+    "taberna": {
+      "keep": 3,
+      "seconds": [74, 92, 112, 116, 120, 126, 140, 156, 174, 192, 210, 234, 254, 274, 294],
+      "gap": [1.4, 1.3, 1.02, 1.0, 0.99, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.91, 0.9, 0.89, 0.88],
+      "names": ["Primer día", "Hora punta", "Servicio rápido", "Barril nuevo", "Noche de dados", "Día de mercado", "Boda en la aldea", "Ronda gratis", "Fiesta de otoño", "Mercenarios", "Noche de coplas", "Gran cosecha", "Día de justas", "La víspera", "Banquete real"],
+      "level": {
+        "tables": [2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+        "table_patience": [25, 25, 22, 22, 22, 22, 22, 21, 20, 20, 19, 18, 18, 17, 17]
+      }
+    },
+    "armeria": {
+      "keep": 3,
+      "names": ["Abrir la tienda", "Filos mellados", "El torneo", "Reclutas", "Abolladuras", "Guardia real", "Feria de armas", "Paso de tropas", "Asedio cercano", "Muralla rota", "Noche de forja", "Llamada a filas", "Acero sin fin", "El gran cerco", "Batalla final"],
+      "level": {
+        "counters": [2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+        "repair_time": [4, 4, 3.5, 3.5, 3.5, 3.5, 3, 3, 3, 3, 3, 2.5, 2.5, 2.5, 2.5],
+        "counter_patience": [25, 25, 22, 22, 22, 22, 22, 21, 20, 20, 19, 18, 18, 17, 17]
+      },
+      "customer": {
+        "item": {"choices": ["sword", "shield", "helmet"], "to": [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]},
+        "repair": {"chance": [0, 0.4, 0.4, 0.4, 0.45, 0.45, 0.5, 0.5, 0.5, 0.55, 0.55, 0.55, 0.6, 0.6, 0.6]}
+      }
+    },
+    "posada": {
+      "keep": 3,
+      "names": ["Primera noche", "Día de feria", "Noche de lluvia", "Camino nevado", "Los juglares", "Peregrinos", "La caravana", "Puente cortado", "Gran torneo", "Luna llena", "Comitiva real", "Todo completo", "Éxodo", "Noche eterna", "Coronación"],
+      "level": {
+        "beds": [[1, 1], [1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]],
+        "sleep_time": [6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8],
+        "make_time": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+        "pay_patience": [20, 20, 16, 18, 18, 18, 18, 17, 16, 16, 15, 14, 14, 13, 13]
+      }
+    },
+    "enfermeria": {
+      "keep": 3,
+      "names": ["Primera cura", "Día de fiebre", "Tras la batalla", "Catarros", "Caídas tontas", "Brote de gripe", "Derrumbe", "Setas dudosas", "Plaga de ratas", "Incendio", "Heridos leves", "Fiebre roja", "Cuarentena", "Media comarca", "Gran epidemia"],
+      "level": {
+        "stretchers": [1, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4],
+        "recover_time": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+        "desk_patience": [25, 25, 25, 25, 25, 25, 25, 24, 23, 23, 22, 21, 21, 20, 20],
+        "stretcher_patience": [25, 25, 25, 25, 25, 25, 25, 24, 23, 23, 22, 21, 21, 20, 20]
+      },
+      "customer": {
+        "item": {"choices": ["potion", "herbs", "bandage"], "to": [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]},
+        "treat": {"chance": [0.3, 0.4, 0.45, 0.45, 0.5, 0.5, 0.5, 0.5, 0.55, 0.55, 0.55, 0.55, 0.55, 0.6, 0.6]}
+      }
+    },
+    "panaderia": {
+      "names": ["Al horno", "Pan del día", "Masa madre", "Empanadas", "Cola en la calle", "Día de tartas", "Horno a tope", "Pan para todos", "Fiesta mayor", "Huele a humo", "Doble encargo", "Pan de guerra", "Boda noble", "Sin respiro", "Festín imperial"],
+      "level": {
+        "counters": [2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+        "ovens": [1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+        "bake_time": [4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6],
+        "burn_time": [14, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6],
+        "counter_patience": [32, 32, 30, 30, 30, 29, 29, 28, 27, 27, 26, 25, 25, 24, 24]
+      },
+      "customer": {
+        "item": {"choices": ["bread", "pie", "cake"], "to": [1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]}
+      }
+    },
+    "establo": {
+      "names": ["Primer caballo", "Agua y heno", "Crines al viento", "Parada y fonda", "Potros nuevos", "Día de carreras", "Mensajeros", "Feria equina", "Caza real", "Mucho barro", "La caballería", "Relevo urgente", "Gran galope", "Carga final", "Cuadras del rey"],
+      "level": {
+        "stalls": [2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+        "stall_patience": [25, 25, 24, 24, 23, 23, 22, 22, 21, 21, 20, 19, 19, 18, 18]
+      },
+      "customer": {
+        "needs": {"choices": [["water"], ["hay"], ["water", "hay"], ["hay", "water"], ["brush", "water"], ["hay", "brush"], ["water", "brush"], ["water", "hay", "brush"], ["brush", "hay", "water"], ["hay", "water", "brush"]], "from": [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5], "to": [2, 4, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 10, 10, 10]}
+      }
+    },
+    "alquimista": {
+      "names": ["Primera mezcla", "Gota a gota", "Calma y fuerza", "Media luna", "El aprendiz", "Noche de brujas", "Pedido raro", "Vapores", "Buena suerte", "El gremio", "Tormenta", "Eclipse", "Caldero loco", "Elixir real", "Piedra filosofal"],
+      "level": {
+        "counters": [2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+        "cauldrons": [1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3],
+        "brew_time": [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5],
+        "counter_patience": [34, 34, 32, 32, 32, 31, 30, 30, 29, 28, 28, 27, 26, 26, 25]
+      },
+      "customer": {
+        "item": {"choices": ["strength", "calm", "luck", "sleep", "light"], "to": [1, 2, 3, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5]}
+      }
+    }
+  }
+}

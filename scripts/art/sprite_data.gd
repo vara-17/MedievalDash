@@ -468,6 +468,431 @@ static func rows(sprite_name: String) -> Array:
 			return _door()
 		"bar":
 			return _bar()
+		"baker":
+			return [
+				".....KKKKKK.....",
+				"....KWWWWWWK....",
+				"...KWWWWWWWWK...",
+				"....KZZZZZZK....",
+				"...KSKSSSSKSK...",
+				"...KSSSSSSSSK...",
+				"...KSSBBBBSSK...",
+				"....KSSSSSSK....",
+				"...KLLLLLLLLK...",
+				"..KLLWWWWWWLLK..",
+				"..KLLWWWWWWLLK..",
+				"..KSLWWWWWWLSK..",
+				"...KKWWWWWWKK...",
+				"....KWWWWWWK....",
+				"....KBBKKBBK....",
+				"....KKKKKKKK....",
+			]
+		"oven":
+			return _oven(false)
+		"oven_lit":
+			return _oven(true)
+		"bread":
+			return [
+				"................",
+				"................",
+				"................",
+				"................",
+				".....KKKKKK.....",
+				"...KKOOOOOOKK...",
+				"..KOOYOOYOOYOK..",
+				".KOOYOOYOOYOOLK.",
+				"KOOYOOYOOYOOLLLK",
+				"KOLLLLLLLLLLLLLK",
+				"KLLLLLLLLLLLLLBK",
+				"KBLLLLLLLLLLLBBK",
+				".KBBBBBBBBBBBBK.",
+				"..KKKKKKKKKKKK..",
+				"................",
+				"................",
+			]
+		"pie":
+			return [
+				"................",
+				".....KK..KK.....",
+				"..KKKLLKKLLKKK..",
+				"..KLLLLLLLLLLK..",
+				".KKLLBBBBBBLLKK.",
+				"KLLLBOOOOOOBLLLK",
+				"KLLBOYYOOOOOBLLK",
+				".KLBYOODOOOOBLK.",
+				".KLBOODOODOOBLK.",
+				"KLLBODOODOOOBLLK",
+				"KLLLBOOOOOOBLLLK",
+				".KKLLBBBBBBLLKK.",
+				"..KLLLLLLLLLLK..",
+				"..KKKLLKKLLKKK..",
+				".....KK..KK.....",
+				"................",
+			]
+		"cake":
+			return [
+				"........GK......",
+				".......GKKK.....",
+				"......KRWRK.....",
+				"......KRRRK.....",
+				"..KKKKKKKKKKKK..",
+				".KWWWWWWWWWWWWK.",
+				".KWWWWWWWWWWWWK.",
+				".KWWOWWWOOWWOWK.",
+				".KOWOOWOOOOWOOK.",
+				".KLLLLLLLLLLLLK.",
+				".KRRRRRRRRRRRRK.",
+				".KLLLLLLLLLLLLK.",
+				".KOOOOOOOOOOOOK.",
+				".KBBBBBBBBBBBBK.",
+				"..KKKKKKKKKKKK..",
+				"................",
+			]
+		"bread_raw":
+			return _recolor(rows("bread"), {"O": "W", "L": "S", "B": "S", "Y": "Z", "R": "Z"})
+		"pie_raw":
+			return _recolor(rows("pie"), {"O": "W", "L": "S", "B": "Z", "D": "A", "Y": "W"})
+		"cake_raw":
+			return _recolor(rows("cake"), {"O": "S", "L": "W", "B": "S", "R": "Z", "Y": "Z", "G": "A"})
+		"burnt":
+			return [
+				"..........ZZ....",
+				".........ZA.....",
+				".........AZ.....",
+				"..........AZ....",
+				".........ZA.....",
+				"........A.......",
+				".....KKK.KK.....",
+				"....KDDDKDDK....",
+				"..KKDADKKKDDKK..",
+				".KDDKKKDDKKADDK.",
+				".KDKKDDKKKDDKKK.",
+				"KADKKKKKADKKKDDK",
+				"KDDDKKDKKKKKADKK",
+				".KKDDKKKDDKKKKK.",
+				"...KKKKKKKKKK...",
+				"................",
+			]
+		"groom":
+			return [
+				"................",
+				".....KKKKKK.....",
+				"....KYYYYYYK....",
+				"..KKKRRRRRRKKK..",
+				".KYYYYYYYYYYYYK.",
+				"..KKSKSSSSKSKK..",
+				"...KSSSSSSSSK...",
+				"....KSSSSSSK....",
+				"...KBBNNNNBBK...",
+				"..KNBBNNNNBBNK..",
+				"..KNBBNNNNBBNK..",
+				"..KSBBNNNNBBSK..",
+				"...KKBBNNBBKK...",
+				"....KUUUUUUK....",
+				"....KDDKKDDK....",
+				"....KKKKKKKK....",
+			]
+		"horse":
+			return [
+				"....................K.K.....",
+				"...................KBKBK....",
+				"..................KDBBBBK...",
+				".................KDDBBKBBK..",
+				"................KDDBBBBBBBK.",
+				"...............KDDBBBBBBBBBK",
+				"...............KDBBBBKKBBLLK",
+				"..............KDDBBBK..KLLLK",
+				"....KKKKKKKKKKKDBBBBK...KKK.",
+				"..KKBBBBXXXXXXBBBBBBK.......",
+				".KDKBBBBXXXXXXBBBBBBK.......",
+				"KDDKBBBBXXXXXXBBBBBBK.......",
+				"KDDKBBBBBXXXXBBBBBBK........",
+				"KDDKBBBBBBBBBBBBBBBK........",
+				"KDK.KBBBKKKKKKKKBBBK........",
+				"KDK.KBBKBK....KBKBBK........",
+				".K..KBKKBK....KBKKBK........",
+				"....KBK.KBK...KBK.KBK.......",
+				"....KDK.KDK...KDK.KDK.......",
+				"....KKK.KKK...KKK.KKK.......",
+			]
+		"hay":
+			return [
+				"................",
+				"................",
+				"...Y.....Y..Y...",
+				"..KKKKKKKKKKKK..",
+				".KYWYBYYYYBYWYKY",
+				"KYWYYBYYWYBYYYYK",
+				"KYYYYBYYYYBYYOYK",
+				"YKOYYBYYOYBYYYYK",
+				"KYYYYBYYYYBYOYOK",
+				"KOYYOBOYYYBYYYYK",
+				"KOYOYBYYOYBOYOOK",
+				"KOOOOBOOOOBOOOOK",
+				".KOOOBOOOOBOOOK.",
+				".YKKKKKKKKKKKKY.",
+				"...Y........Y...",
+				"................",
+			]
+		"water":
+			return [
+				"................",
+				".....KKKKKK.....",
+				"....KAK..KAK....",
+				"...KAK....KAK...",
+				"..KKKKKKKKKKKK..",
+				".KLCCCCCCCCCCLK.",
+				".KLCCWWCCCCCCLK.",
+				".KKLLLLLLLLLLKK.",
+				".KAAAAAAAAAAAAK.",
+				"..KLBLBBLBBLBK..",
+				"..KLBLBBLBBLBK..",
+				"..KLBLBBLBBLBK..",
+				"..KAAAAAAAAAAK..",
+				"...KBBBBBBBBK...",
+				"....KKKKKKKK....",
+				"................",
+			]
+		"brush":
+			return [
+				"................",
+				"................",
+				"................",
+				".....KKKKKK.....",
+				"....KLLLLLLK....",
+				"....KLKKKKLK....",
+				"..KKKLKKKKLKKK..",
+				".KLLLLLLLLLLLLK.",
+				".KLLLLLLLLLLLBK.",
+				".KBBBBBBBBBBBBK.",
+				".KKKKKKKKKKKKKK.",
+				".KYWKYWKYWKYWYK.",
+				".KYWKYWKYWKYWYK.",
+				".KYYKYYKYYKYYYK.",
+				"..KK.KK.KK.KKK..",
+				"................",
+			]
+		"horseshoe":
+			return [
+				"................",
+				".....KKKKKK.....",
+				"...KKZZZZZZKK...",
+				"..KZZZZZZZZAAK..",
+				"..KZKZAAAAAKAK..",
+				".KZZZAKKKKAAAAK.",
+				".KZZAK....KZAAK.",
+				".KZKAK....KAKAK.",
+				".KZZAK....KZAAK.",
+				".KZZAK....KZAAK.",
+				".KZKAK....KAKAK.",
+				".KZZAK....KZAAK.",
+				".KZZAK....KZAAK.",
+				"KZZZAAK..KZZAAAK",
+				"KKKKKKK..KKKKKKK",
+				"................",
+			]
+		"alchemist":
+			return [
+				".......KK.......",
+				"......KPPK......",
+				".....KPPYPK.....",
+				"....KPPPPPPK....",
+				"..KKPPPPPPPPKK..",
+				"...KSKSSSSKSK...",
+				"...KZSSSSSSZK...",
+				"...KZZZZZZZZK...",
+				"...KPZZZZZZPK...",
+				"..KPPPZZZZPPPK..",
+				"..KPPPPZZPPPPK..",
+				"..KSPYYYYYYPSK..",
+				"...KKPPPPPPKK...",
+				"...KPPPPPPPPK...",
+				"...KPPPPPPPPK...",
+				"...KKKKKKKKKK...",
+			]
+		"cauldron":
+			return [
+				"....................K...........",
+				"..........KKK......KXK..........",
+				".........KWXXK....KXXXK.........",
+				".........KXXXK.....KXK..........",
+				".........KXXXK..KKK.K...........",
+				"........KKKKKKKKWXXKKKKK........",
+				"....KKKKAAAAAAAAXXXAAAAAKKKK....",
+				"...KAAAAAXXXXXXXXXXXXXXAAAAAK...",
+				"..KAAXXXXXXXWXXXXXXXXXXXXXXAAK..",
+				"..KDDXXXXXXXXXXXXXXXXXXXXXXDDK..",
+				".KDDDDDDXXXXXXXXXXXXXXXXDDDDDDK.",
+				".KDDAAAKDDDDDDDDDDDDDDDDKKKKDDK.",
+				"KAADAAAKKKKKKKKKKKKKKKKKKKKKDAAK",
+				"KADDAAKKKKKKKKKKKKKKKKKKKKKKDAK.",
+				"KADDAAAKKKKKKKKKKKKKKKKKKKKKDAK.",
+				"KADDAAAKKKKKKKKKKKKKKKKKKKKKDAK.",
+				"KAADDAAKKKKKKKKKKKKKKKKKKKKDDAAK",
+				".KKDDAAAKKKKKKKKKKKKKKKKKKKDDKK.",
+				"..KDDDAAAKKKKKKKKKKKKKKKKKDDDK..",
+				"...KDDDKKKKKKKKKKKKKKKKKKDDDK...",
+				"....KDDDKKKKKKKKKKKKKKKKDDDK....",
+				".....KDDDDKKKKKKKKKKKKDDDDK.....",
+				".....KDKKDDDDKKKKKKDDDDDKKK.....",
+				".....KDKKKDDDDDKKDDDDDKDKKK.....",
+				".....KDKKKKKKKDKKKKKKKKDKKK.....",
+				".....KDKKK...KDKKK....KDKKK.....",
+				".....KDKKK...KDKKK....KDKKK.....",
+				"......KKK.....KKK......KKK......",
+			]
+		"cauldron_icon":
+			return [
+				"................",
+				".........XX.....",
+				"....XX...XX.....",
+				"....XX..........",
+				".......XX.......",
+				"..KKKKKKKKKKKK..",
+				".KAXXXXXXXXXXAK.",
+				".KAAXXXXXXXXAAK.",
+				"..KKAAAAAAAAKK..",
+				".KDAKKKKKKKKKDK.",
+				".KDAKKKKKKKKKDK.",
+				".KDKKKKKKKKKDDK.",
+				"..KDKKKKKKKDDK..",
+				"...KKKKKKKKKK...",
+				"...KAK....KAK...",
+				"...KKK....KKK...",
+			]
+		"mushroom":
+			return [
+				"................",
+				".....KKKKKK.....",
+				"...KKRRRRRRKK...",
+				"..KRRWWRRRRRRK..",
+				".KRRRWWRRRWRRRK.",
+				".KRRRRRRRRRRWRK.",
+				"KRWRRRRWWRRRRRRK",
+				"KRRRRRRWWRRRWRRK",
+				".KKRRRRRRRRRRKK.",
+				"...KKKKKKKKKK...",
+				".....KWWWWZK....",
+				".....KWWWWZK....",
+				"....KWWWWWWZK...",
+				"....KWWWWZZZK...",
+				".....KKKKKKK....",
+				"................",
+			]
+		"crystal":
+			return [
+				"................",
+				".......KK.......",
+				"......KWCK......",
+				".....KWCCCK.....",
+				"....KWWCCCUK....",
+				"....KWCCCCUK.KK.",
+				"....KWCCCCUKKWCK",
+				".KK.KWCCCCUKWCUK",
+				"KWCKKWCCCCUKWCUK",
+				"KWCUKWCCCCUKWCUK",
+				"KWCUKWCCCCUKCUUK",
+				".KCUKWCCCCUKCUK.",
+				"..KUKCCCCUUKUK..",
+				"...KKKCCUUKKK...",
+				".....KKKKKK.....",
+				"................",
+			]
+		"feather":
+			return [
+				"................",
+				"...........KKK..",
+				".........KKWWWK.",
+				".......KKWWWWWK.",
+				"......KWWWWZWWK.",
+				".....KWWWWZWWZK.",
+				"....KWWWWZWWZK..",
+				"....KWWWZWWKK...",
+				"...KWWWZWWWZK...",
+				"...KWWZWWWZK....",
+				"...KWZWWZKK.....",
+				"...KZWZZK.......",
+				"...KLKKK........",
+				"..KLK...........",
+				".KLK............",
+				".KK.............",
+			]
+		"flask":
+			return [
+				"................",
+				"................",
+				"......KKKK......",
+				"......KLLK......",
+				".....KKLLKK.....",
+				".....KZZZZK.....",
+				"......KWZK......",
+				"....KKKZZKKK....",
+				"...KZWZZZZZZK...",
+				"..KZWXXXXXXXZK..",
+				"..KWXXXXXXXXXK..",
+				"..KWXXXXXXXXXK..",
+				"..KZXXXXXXXXXK..",
+				"...KXXXXXXXXK...",
+				"....KKKKKKKK....",
+				"................",
+			]
+		"floor_tile":
+			return [
+				"LLLLLLLDLLLLLLLD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBBBDBBBBBDBD",
+				"BBBDBBBDBBBBBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"DDDDDDDDDDDDDDDD",
+				"LLLLLLLDLLLLLLLD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBDBDBBBBBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBBBDBBBDBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"BBBBBBBDBBBBBBBD",
+				"DDDDDDDDDDDDDDDD",
+			]
+		"floor_straw":
+			return [
+				"BBBBBBBBBBBBBBBB",
+				"BBLBBBBBBBBDBBBB",
+				"BBBLBBBBBBBBBBBB",
+				"BBBBLBBBBBBBBLLB",
+				"BBBBBBBBBBBLLBBB",
+				"BDBBBBBBBBBBBBBB",
+				"BBBBBBBDBBBBBBBB",
+				"BBBBBBBBBBBBBBDB",
+				"BBBBBLLLBBBBBBBB",
+				"BBBBBBBBBBLBBBBB",
+				"BBBBBBBBBBLBBBBB",
+				"BLBBBBBBBBBLBBBB",
+				"LBBBBBDBBBBBBBBB",
+				"BBBBBBBBBBBBBBBB",
+				"BBBBBBBBBLLBBBDB",
+				"BBBDBBBBLBBBBBBB",
+			]
+		"floor_tower":
+			return [
+				"DDDDDDDDDKDDDDDD",
+				"DDDDDDDDDKDDDDDD",
+				"DDDPDDDDDKDDDDDD",
+				"DDDDDDDDDKDDDDDD",
+				"DDDDDDDDDKDDDDPD",
+				"DDDDDDDDDKDDDDDD",
+				"DDDDDDDDDKDDDDDD",
+				"KKKKKKKKKKKKKKKK",
+				"DDDDKDDDDDDDDDDD",
+				"DDDDKDDDDDDDDDDD",
+				"DDDDKDDDDDPDDDDD",
+				"DDDDKDDDDPDDDDDD",
+				"DDDDKDDDDDDDDDDD",
+				"DDDDKDDDDDDDDDDD",
+				"DDDDKDDDDDDDDDDD",
+				"KKKKKKKKKKKKKKKK",
+			]
 	return []
 
 
@@ -662,4 +1087,62 @@ static func _bar() -> Array:
 	for y in 3:
 		rows.append("K" + "D".repeat(46) + "K")
 	rows.append("K".repeat(48))
+	return rows
+
+
+# Horno de piedra de 32x32 visto de frente. Encendido: el fuego se pinta
+# encima del mismo dibujo, dentro de la boca ("." deja ver el fondo).
+static func _oven(lit: bool) -> Array:
+	var rows: Array = [
+		"............KKKKKKKK............",
+		"...........KZZZZAAAAK...........",
+		"............KZZZAAAK............",
+		"............KZZZAAAK............",
+		"............KZZADAAK............",
+		"..........KKZZZZDAAAKK..........",
+		".........KAAAAAAADDDDDK.........",
+		"........KZZZAZZZZZAADAAK........",
+		".......KZZZZAZZZZZAADAAAK.......",
+		"......KZZZZZAZZZZZAADAAAAK......",
+		".....KAAAAAAAAAAAZDDDDDDDDK.....",
+		".....KZZAZZZZAAAZZZZZAAADAK.....",
+		"....KZZZAZZZKKKKKKKKZZZADAAK....",
+		"....KZZZZZKKKKKKKKKKKKZADAAK....",
+		"...KAAAZZKKKKKKKKKKKKKKAADDDK...",
+		"...KDZZZKKKKKKKKKKKKKKKKZAAAK...",
+		"..KADAZZKKKKKKKKKKKKKKKKZZAADK..",
+		"..KADAZKKKKKKKKKKKKKKKKKKZAADK..",
+		"..KDDDAKKKKKKKKKKKKKKKKKKZDDDK..",
+		"..KAAAAKKKKKKKKKKKKKKKKKKZAAAK..",
+		"..KAAAAKKKKKKKKKKKKKKKKKKZAAAK..",
+		"..KAAAZKKKKKKKKKKKKKKKKKKZAAAK..",
+		".KDDDDZKDDDDDDDDDDDDDDDDKZDDDDK.",
+		".KAADAZKDDDDDDDDDDDDDDDDKAAADAK.",
+		"KZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZK",
+		"KZZZZZZZZZZZZZZZZZZZAAAAAAAAAAAK",
+		"KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+		"KAAAAAAAAADAAAAAAAAADAAAAAAAAADK",
+		"KAAAAAAAAADAAAAAAAAADAAAAAAAAADK",
+		"KDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDK",
+		"KAAAADAAAAAAAAADAAAAAAAAADAAAAAK",
+		"KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+	]
+	if not lit:
+		return rows
+	var fire: Array = [
+		"......Y.........",
+		".....RY...R.....",
+		"..R..OYR..O.....",
+		"..O.ROYO.ROR.R..",
+		".ROROYYORYOO.O..",
+		".OYOYYWYOYYOROR.",
+		"ROYYWWWWYWWYYOR.",
+		"KBBLBBKBBLBBKBBK",
+	]
+	for y in fire.size():
+		var row: String = rows[y + 16]
+		for x in String(fire[y]).length():
+			if fire[y][x] != ".":
+				row[x + 8] = fire[y][x]
+		rows[y + 16] = row
 	return rows

@@ -10,7 +10,7 @@ Eres quien equilibra los niveles de Medieval Dash, un juego móvil de servir cli
 Trabajas en español.
 
 ## Qué puedes tocar
-- Solo `data/venues.json`. No cambies código: si un nivel no se puede equilibrar sin tocar una mecánica o el bot de medida, dilo en tu informe y para.
+- Solo `data/venues.json` y `tools/level_specs.json`. No cambies código: si un nivel no se puede equilibrar sin tocar una mecánica o el bot de medida, dilo en tu informe y para.
 - Mantén el JSON con el mismo formato (2 espacios, un cliente por línea como `{"at": 8}`).
 
 ## Objetivos (docs/DISENO.md, sección "Dificultad de los niveles")
@@ -23,20 +23,26 @@ Léelos siempre de DISENO.md antes de empezar por si han cambiado. A día de hoy
 | hard | 10% | 2-4 min |
 | extreme | 5% | 3-5 min |
 
-- 7 niveles por zona: 1-3 easy, 4-5 medium, 6 hard, 7 extreme. La dificultad debe crecer de un nivel al siguiente.
+- 15 niveles por zona: 1-5 easy, 6-8 medium, 9-11 hard, 12-15 extreme. La dificultad debe crecer de un nivel al siguiente.
 - Los fáciles también deben dar 3 estrellas al jugador lento (0,9 s de reacción).
 - Estrellas: `"stars"` son monedas absolutas = monedas posibles × 40%, 65% y (85% easy, 88% medium, 92% hard, 95% extreme), redondeando hacia abajo. Ejemplo: 60 posibles en easy → [24, 39, 51].
 - Más difícil = paciencia más baja, llegadas más seguidas y más sitios (4 mesas, 4 mostradores...).
 
 ## Cómo medir
-Desde la carpeta del proyecto (tarda menos de un segundo por nivel):
+Desde la carpeta del proyecto (unos segundos por zona; para medir varias, lanza un proceso por zona a la vez):
 
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --headless --fixed-fps 60 --path . -s tools/balance_levels.gd -- --venue=taberna
 ```
 
-Opciones tras `--`: `--venue=<id>`, `--level=<n>` (1-7), `--fast` (solo el perfecto), `--open` (sin límite de tiempo: da cuánto tarda el perfecto).
+Opciones tras `--`: `--venue=<id>`, `--level=<n>` (1-15), `--fast` (solo el perfecto), `--open` (sin límite de tiempo: da cuánto tarda el perfecto).
 Cada línea da monedas conseguidas/posibles, estrellas, duración, tiempo del nivel y lo que sobra frente al objetivo.
+
+## Crear niveles automáticamente
+`tools/generate_levels.gd` hace el trabajo repetitivo: con los parámetros de `tools/level_specs.json` elige los clientes y calcula `time` y `stars`.
+Lee su cabecera. Para rehacer niveles, cambia los parámetros, genera la zona (`--venue=<id>`, o solo algunos niveles con `--levels=6-8`) y junta el resultado con `--merge`.
+Los niveles 1-3 de taberna, armería, posada y enfermería están hechos a mano y la herramienta no los toca (`"keep": 3`).
+Si retocas a mano un nivel en venues.json, dilo en el informe, porque al regenerarlo se perdería.
 
 ## Método
 1. Mide la zona entera tal como está y guarda la salida (es tu "antes").

@@ -15,11 +15,15 @@ const LEVELS_WALL_ROWS := 4
 const FONT_PATH := "res://assets/fonts/PixelifySans.ttf"
 
 # Subclase de Level que se juega según el "gameplay" de cada escenario.
-var gameplays: Dictionary = {"tavern": TavernLevel, "armory": ArmoryLevel, "inn": InnLevel, "infirmary": InfirmaryLevel}
+var gameplays: Dictionary = {
+	"tavern": TavernLevel, "armory": ArmoryLevel, "inn": InnLevel, "infirmary": InfirmaryLevel,
+	"bakery": BakeryLevel, "stable": StableLevel, "alchemy": AlchemyLevel,
+}
 
 var save := SaveData.new()
 var venues: Array = []
 var venue: Dictionary = {}
+var venue_index: int = 0
 var level_index: int = 0
 var phase: int = Phase.LOGIN
 var loading_account: bool = false
@@ -100,10 +104,11 @@ func _set_phase(new_phase: int) -> void:
 	if phase == Phase.MAP:
 		map_screen.refresh(venues, save)
 	elif phase == Phase.LEVELS:
-		level_select.refresh(venue, save)
+		level_select.refresh(venues, venue_index, save)
 
 
 func _open_venue(index: int) -> void:
+	venue_index = index
 	venue = venues[index]
 	_set_phase(Phase.LEVELS)
 
@@ -171,8 +176,14 @@ func _on_level_finished(score: int) -> void:
 	var stars := Level.count_stars(config, score)
 	save.record(str(venue["id"]), level_index, stars)
 	_sync()
-	var has_next := stars > 0 and level_index + 1 < levels.size()
-	result_screen.show_result(str(config["name"]), score, stars, has_next)
+	# Si el siguiente sigue cerrado aunque se haya superado este, le faltan estrellas.
+	var next := level_index + 1
+	var has_next := stars > 0 and next < levels.size()
+	var missing := 0
+	if has_next and not VenueCatalog.is_level_unlocked(venues, venue_index, next, save):
+		has_next = false
+		missing = VenueCatalog.stars_needed(venues, venue_index, next) - VenueCatalog.earned_stars(venues, save)
+	result_screen.show_result(str(config["name"]), score, stars, has_next, missing)
 	_set_phase(Phase.RESULT)
 
 

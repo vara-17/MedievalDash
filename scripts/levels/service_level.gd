@@ -7,8 +7,9 @@ extends Level
 # llega cada uno ("at", en segundos), qué pide y cuántos son ("party", 1 por
 # defecto). Si la cola está llena, el
 # siguiente espera a que haya hueco. El nivel acaba cuando se han ido todos.
-# Aquí va lo común a la taberna, la armería...; cada subclase crea sus sitios,
-# sus clientes y sus puestos (barra, estantes, yunque) y decide cómo se sirve.
+# Aquí va lo común a la taberna, la armería... (también los estantes); cada
+# subclase crea sus sitios, sus clientes y sus puestos (barra, yunque, horno) y
+# decide cómo se sirve.
 
 const DOOR_POS := Vector2(10, 180)
 const DOOR_CENTER := Vector2(16, 180)
@@ -21,6 +22,8 @@ const BTN_CANCEL := Rect2(375, 6, 110, 28)
 const HUE_STEP := 0.618
 
 var spots: Array[Spot] = []
+# Estantes de este nivel, si el escenario los usa (_rack_items).
+var racks: Array[Rack] = []
 var queue: Array[ServiceCustomer] = []
 var customers: Array[ServiceCustomer] = []
 var selected: ServiceCustomer = null
@@ -46,6 +49,7 @@ func _setup() -> void:
 	pending.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["at"]) < float(b["at"]))
 	spawned = 0
 	elapsed = 0.0
+	_create_racks()
 	_setup_stations()
 
 
@@ -60,6 +64,9 @@ func _teardown() -> void:
 	for s in spots:
 		s.queue_free()
 	spots.clear()
+	for r in racks:
+		r.queue_free()
+	racks.clear()
 	staff.reset(_staff_start())
 	_teardown_stations()
 
@@ -70,6 +77,17 @@ func _tick(delta: float) -> void:
 		_spawn_customer(pending.pop_front())
 	for i in queue.size():
 		queue[i].queue_pos = QUEUE_SLOTS[i]
+
+
+func _create_racks() -> void:
+	var items := _rack_items()
+	for i in mini(items.size(), Rack.ROWS.size()):
+		var r := Rack.new()
+		r.item = str(items[i])
+		r.item_name = _rack_label(r.item)
+		r.position = Vector2(Rack.COLUMN_X, Rack.ROWS[i])
+		add_child(r)
+		racks.append(r)
 
 
 func _spawn_customer(data: Dictionary) -> void:
@@ -108,6 +126,10 @@ func _on_tap(p: Vector2) -> void:
 		staff.clear_actions()
 		_deselect()
 		return
+	for r in racks:
+		if r.contains_point(p):
+			staff.add_action(r.staff_position(), _take_from_rack.bind(r))
+			return
 	if _tap_station(p):
 		return
 	for c in queue:
@@ -134,9 +156,10 @@ func _on_tap(p: Vector2) -> void:
 			return
 
 
-# Al llegar al sitio del cliente: si sigue ahí, la subclase decide qué hacer.
+# Al llegar al sitio del cliente: si sigue ahí, la subclase decide qué hacer. A
+# quien todavía va andando a su sitio no se le atiende.
 func _try_serve(c: ServiceCustomer) -> void:
-	if is_instance_valid(c) and not c.gone:
+	if is_instance_valid(c) and not c.gone and c.state == ServiceCustomer.State.AT_SPOT:
 		_serve(c)
 
 
@@ -192,6 +215,21 @@ func _create_stations() -> void:
 # Sitios (mesas, mostradores...) para este nivel, según config.
 func _create_spots() -> Array[Spot]:
 	return []
+
+
+# Sprites de los objetos que hay en los estantes de este nivel (máximo 3).
+func _rack_items() -> Array:
+	return []
+
+
+# Nombre que se lee bajo el estante.
+func _rack_label(item: String) -> String:
+	return str(venue["items"][item]["name"])
+
+
+# Quien atiende ha llegado a un estante.
+func _take_from_rack(_r: Rack) -> void:
+	pass
 
 
 # Ajusta los puestos al nivel, al empezar.

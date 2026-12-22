@@ -24,7 +24,7 @@ Lee `CLAUDE.md` y `docs/DISENO.md` antes de empezar.
 4. **Datos fuera del código**: precios, paciencias, tiempos y clientes van en `data/venues.json`. Las posiciones de pantalla pueden ser constantes.
 5. **Textos**: solo tamaños de `UiDraw` (TINY, SMALL, MEDIUM, LARGE, HUGE), nunca un número suelto.
 6. **Escenas**: los `.tscn` no se editan a mano salvo cambios mínimos; no se adjunta otro script al nodo raíz de `scenes/node_2d.tscn`.
-7. **Escenario nuevo**: subclase en `scripts/levels/<tipo>/`, registrada en `gameplays` de `scripts/node_2d.gd`, `"gameplay"` en venues.json, bot en `tools/balance_levels.gd` y ciclo descrito en DISENO.md.
+7. **Escenario nuevo**: subclase en `scripts/levels/<tipo>/`, registrada en `gameplays` de `scripts/node_2d.gd`, `"gameplay"` en venues.json, bot en `tools/level_bot.gd`, parámetros en `tools/level_specs.json` y ciclo descrito en DISENO.md.
 8. **Sprites**: filas de igual longitud y solo letras de la paleta (`tools/preview_sprites.gd` avisa de ambas cosas).
 9. **venues.json**: que sea JSON válido (`python3 -m json.tool data/venues.json > /dev/null`) y, si cambian niveles, mide la zona con
    `/Applications/Godot.app/Contents/MacOS/Godot --headless --fixed-fps 60 --path . -s tools/balance_levels.gd -- --venue=<id>` frente a los objetivos de DISENO.md.

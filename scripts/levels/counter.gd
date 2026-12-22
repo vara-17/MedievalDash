@@ -1,8 +1,20 @@
 class_name Counter
 extends Spot
 
-# Mostrador de la armería: el cliente espera a la izquierda y el herrero
-# le atiende desde la derecha.
+# Mostrador (armería, panadería, alquimista): el cliente espera a la izquierda y
+# quien atiende, a la derecha. Van en columna; en cada nivel hay de 2 a 4.
+
+const COLUMN_X := 252.0
+const ROWS := {2: [140, 260], 3: [110, 200, 290], 4: [75, 155, 235, 315]}
+
+
+static func create_column(count: int) -> Array[Spot]:
+	var result: Array[Spot] = []
+	for y in ROWS.get(count, ROWS[3]):
+		var c := Counter.new()
+		c.position = Vector2(COLUMN_X, y)
+		result.append(c)
+	return result
 
 
 func _init() -> void:
