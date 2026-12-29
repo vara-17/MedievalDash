@@ -37,11 +37,17 @@ static func text(canvas: CanvasItem, pos: Vector2, value: String, size: int, col
 	canvas.draw_string(font, pos, value, align, width, size, color)
 
 
-static func wood_button(canvas: CanvasItem, r: Rect2, label: String, font_size: int = MEDIUM) -> void:
+# Minutos y segundos ("4:05").
+static func clock(seconds: int) -> String:
+	return "%d:%02d" % [floori(seconds / 60.0), seconds % 60]
+
+
+# Botón de madera; apagado si no se puede tocar ("enabled" a false).
+static func wood_button(canvas: CanvasItem, r: Rect2, label: String, font_size: int = MEDIUM, enabled: bool = true) -> void:
 	var palette := SpriteFactory.PALETTE
 	canvas.draw_rect(r, palette["K"])
-	canvas.draw_rect(r.grow(-2), palette["L"])
-	canvas.draw_rect(Rect2(r.position + Vector2(2, r.size.y - 6), Vector2(r.size.x - 4, 4)), palette["B"])
+	canvas.draw_rect(r.grow(-2), palette["L"] if enabled else palette["A"])
+	canvas.draw_rect(Rect2(r.position + Vector2(2, r.size.y - 6), Vector2(r.size.x - 4, 4)), palette["B"] if enabled else palette["D"])
 	canvas.draw_string(ThemeDB.fallback_font, r.position + Vector2(0, r.size.y / 2.0 + font_size * 0.35), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, font_size, palette["K"])
 
 

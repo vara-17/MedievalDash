@@ -11,7 +11,10 @@ signal venue_pressed(index: int)
 signal account_pressed
 
 const TOP_BAR_HEIGHT := 40.0
-const TOTAL_STAR_POS := Vector2(196, 20)
+const TOTAL_STAR_POS := Vector2(80, 20)
+# Dónde va el marcador de energía, que pone node_2d.gd.
+const ENERGY_POS := Vector2(184, 1)
+const NAME_WIDTH := 172.0
 const BTN_ACCOUNT := Rect2(470, 6, 160, 28)
 const CARD_SIZE := Vector2(130, 46)
 const CARD_OFFSET := Vector2(-65, 30)
@@ -107,7 +110,7 @@ func _draw_top_bar(width: float) -> void:
 	var font := ThemeDB.fallback_font
 	draw_rect(Rect2(0, 0, width, TOP_BAR_HEIGHT), palette["D"])
 	draw_rect(Rect2(0, TOP_BAR_HEIGHT - 3, width, 3), palette["K"])
-	draw_string(font, Vector2(14, 27), "Mapa del reino", HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.MEDIUM, palette["Y"])
+	draw_string(font, Vector2(14, 27), "Mapa", HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.MEDIUM, palette["Y"])
 	UiDraw.small_star(self, TOTAL_STAR_POS, true)
 	var total := "%d/%d" % [VenueCatalog.earned_stars(venues, save), VenueCatalog.max_stars(venues)]
 	UiDraw.text(self, TOTAL_STAR_POS + Vector2(12, 7), total, UiDraw.MEDIUM, palette["W"])
@@ -117,7 +120,7 @@ func _draw_top_bar(width: float) -> void:
 func _draw_account(font: Font) -> void:
 	var who := player_name if player_name != "" else "Invitado"
 	var label := "Cerrar sesión" if player_name != "" else "Iniciar sesión"
-	UiDraw.text(self, Vector2(BTN_ACCOUNT.position.x - 300, BTN_ACCOUNT.position.y + 19), who, UiDraw.SMALL, SpriteFactory.PALETTE["W"], HORIZONTAL_ALIGNMENT_RIGHT, 292)
+	UiDraw.text(self, Vector2(BTN_ACCOUNT.position.x - NAME_WIDTH - 8, BTN_ACCOUNT.position.y + 19), who, UiDraw.SMALL, SpriteFactory.PALETTE["W"], HORIZONTAL_ALIGNMENT_RIGHT, NAME_WIDTH)
 	UiDraw.wood_button(self, BTN_ACCOUNT, label)
 	if sync_status != "":
 		UiDraw.text(self, BTN_ACCOUNT.end + Vector2(-300, 16), sync_status, UiDraw.SMALL, SpriteFactory.PALETTE["O"], HORIZONTAL_ALIGNMENT_RIGHT, 300)

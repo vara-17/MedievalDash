@@ -1,0 +1,33 @@
+// Plugin Android de Godot (v2) para anuncios con recompensa de AdMob.
+// Versiones alineadas con la plantilla de Godot 4.7.2 (android/build/config.gradle).
+// Las dependencias de "implementation" también se declaran en
+// addons/rewarded_ads/rewarded_ads.gd para que entren en el APK.
+
+plugins {
+    id 'com.android.library' version '8.6.1'
+    id 'org.jetbrains.kotlin.android' version '2.1.21'
+}
+
+android {
+    namespace 'com.vara17.rewardedads'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 24
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    compileOnly 'org.godotengine:godot:4.7.2.stable'
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

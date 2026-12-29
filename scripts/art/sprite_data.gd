@@ -393,6 +393,17 @@ static func rows(sprite_name: String) -> Array:
 				".KKK........KKK.",
 				"................",
 			]
+		"energy_small":
+			return [
+				"...KKKK.",
+				"..KXXK..",
+				".KXXKKK.",
+				"KXXXXXK.",
+				"KKKXXK..",
+				"..KXK...",
+				".KXK....",
+				".KK.....",
+			]
 		"star_small":
 			return [
 				"...KK...",

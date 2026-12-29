@@ -81,6 +81,21 @@ Además, para abrir un nivel hay que tener al menos 1 estrella en el anterior de
 
 Los niveles cerrados muestran las estrellas que piden, o un candado si ya se tienen y falta superar el nivel anterior.
 Al terminar un nivel, si para el siguiente faltan estrellas, el resultado dice cuántas.
+## Energía
+Cantidades en data/energy.json. Se guarda en el dispositivo (user://energy.json), no en la cuenta.
+- Empezar un nivel gasta 1, también al repetirlo (desde la pausa o el resultado). Tope de 10; se empieza con 10
+- Se recarga 1 punto cada 5 minutos, también con el juego cerrado. La cuenta empieza al bajar del tope
+- El mapa y los niveles muestran la energía y lo que falta para el siguiente punto; al tocarla se abre el panel de energía
+- Sin energía no se puede jugar: sale el panel con el aviso "¡Sin energía!" y, en cuanto hay un punto, el botón "Jugar" empieza el nivel que se quería.
+  Si pasa al repetir desde la pausa, la partida en pausa no se pierde
+- Anuncio con recompensa: +2 puntos (sin pasar del tope), 5 al día como mucho; el día cambia a medianoche del móvil. Con la energía llena no se ofrece
+- Usa el reloj del móvil: adelantarlo recarga energía. Evitarlo pide un servidor
+## Anuncios
+AdMob, solo en Android, con un plugin propio (plugins/rewarded_ads_android). Identificadores en data/ads.json.
+- Las versiones de depuración usan siempre los anuncios de prueba de Google; en el ordenador se simula uno de 3 segundos
+- La versión final usa los identificadores de "android". Mientras estén vacíos no hay anuncios (el panel lo dice)
+- Antes del primer anuncio real se pide el consentimiento de privacidad donde es obligatorio (mensaje que se crea en AdMob)
 ## Pendiente de definir
+- Tienda: comprar energía y qué más vender
 - Paciencia, precios, tiempos, propinas, combos
 - Objetivos de nivel y progresión

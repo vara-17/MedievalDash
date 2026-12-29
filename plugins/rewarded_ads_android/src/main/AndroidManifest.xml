@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- El identificador de la app en AdMob lo añade addons/rewarded_ads al exportar. -->
+        <meta-data
+            android:name="org.godotengine.plugin.v2.RewardedAds"
+            android:value="com.vara17.rewardedads.RewardedAdsPlugin" />
+    </application>
+</manifest>

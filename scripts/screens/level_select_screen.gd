@@ -11,7 +11,9 @@ signal level_pressed(index: int)
 
 const BTN_BACK := Rect2(8, 8, 90, 30)
 const SIGN := Rect2(110, 8, 420, 76)
-const TOTAL_BOARD := Rect2(540, 8, 92, 30)
+const TOTAL_BOARD := Rect2(536, 8, 96, 30)
+# Dónde va el marcador de energía, que pone node_2d.gd.
+const ENERGY_POS := Vector2(536, 46)
 const COLUMNS := 5
 const BTN_SIZE := Vector2(122, 82)
 const GAP := 5.0

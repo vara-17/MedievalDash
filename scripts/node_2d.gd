@@ -4,6 +4,8 @@ extends Node2D
 # comunica por señales. También lleva la cuenta (Auth), el progreso (SaveData)
 # y su sincronización con la nube (CloudSave).
 # Flujo: inicio > mapa > niveles del escenario > nivel (> pausa) > resultado.
+# Jugar un nivel gasta energía (Energy); si no queda, se abre el panel de energía,
+# que puede salir encima de cualquier pantalla y ofrece ver un anuncio (Ads).
 # El botón atrás de Android (o Escape) vuelve a la pantalla anterior; en el
 # nivel abre la pausa. Si la app pasa a segundo plano, el nivel se pausa.
 
@@ -21,6 +23,7 @@ var gameplays: Dictionary = {
 }
 
 var save := SaveData.new()
+var energy := Energy.new()
 var venues: Array = []
 var venue: Dictionary = {}
 var venue_index: int = 0
@@ -37,6 +40,13 @@ var level_select: LevelSelectScreen
 var level: Level = null
 var result_screen: ResultScreen
 var pause_screen: PauseScreen
+var energy_badge: EnergyBadge
+var energy_screen: EnergyScreen
+var ads: Ads
+# Nivel que se quería jugar al quedarse sin energía.
+var wanted_level: int = 0
+# Fotograma en el que se atendió el último botón atrás.
+var last_back_frame: int = -1
 
 
 func _ready() -> void:
@@ -61,18 +71,19 @@ func _ready() -> void:
 	add_child(map_screen)
 	level_select = LevelSelectScreen.new()
 	level_select.back_pressed.connect(_set_phase.bind(Phase.MAP))
-	level_select.level_pressed.connect(_start_level)
+	level_select.level_pressed.connect(_request_level)
 	add_child(level_select)
 	result_screen = ResultScreen.new()
 	result_screen.menu_pressed.connect(_set_phase.bind(Phase.LEVELS))
-	result_screen.retry_pressed.connect(func() -> void: _start_level(level_index))
-	result_screen.next_pressed.connect(func() -> void: _start_level(level_index + 1))
+	result_screen.retry_pressed.connect(func() -> void: _request_level(level_index))
+	result_screen.next_pressed.connect(func() -> void: _request_level(level_index + 1))
 	add_child(result_screen)
 	pause_screen = PauseScreen.new()
 	pause_screen.resume_pressed.connect(_resume)
-	pause_screen.retry_pressed.connect(func() -> void: _start_level(level_index))
+	pause_screen.retry_pressed.connect(func() -> void: _request_level(level_index))
 	pause_screen.quit_pressed.connect(_set_phase.bind(Phase.LEVELS))
 	add_child(pause_screen)
+	_create_energy()
 	_set_phase(Phase.LOGIN)
 	# Al final: si hay una sesión guardada, Auth emite signed_in al entrar en el árbol.
 	auth = Auth.new()
@@ -80,6 +91,26 @@ func _ready() -> void:
 	auth.signed_out.connect(_on_signed_out)
 	auth.sign_in_failed.connect(_on_sign_in_failed)
 	add_child(auth)
+
+
+func _create_energy() -> void:
+	energy.load_from_disk()
+	energy.changed.connect(_on_energy_changed)
+	energy_badge = EnergyBadge.new()
+	energy_badge.setup(energy)
+	energy_badge.pressed.connect(_open_energy.bind(false))
+	add_child(energy_badge)
+	energy_screen = EnergyScreen.new()
+	energy_screen.setup(energy)
+	energy_screen.visible = false
+	add_child(energy_screen)
+	ads = Ads.new()
+	ads.state_changed.connect(_on_ad_state_changed)
+	ads.rewarded.connect(energy.reward_ad)
+	add_child(ads)
+	energy_screen.ad_pressed.connect(_on_ad_pressed)
+	energy_screen.play_pressed.connect(_on_energy_play_pressed)
+	energy_screen.close_pressed.connect(_close_energy)
 
 
 # Cambia de pantalla y muestra solo los nodos que le tocan.
@@ -101,6 +132,9 @@ func _set_phase(new_phase: int) -> void:
 	level_select.visible = phase == Phase.LEVELS
 	result_screen.visible = phase == Phase.RESULT
 	pause_screen.visible = phase == Phase.PAUSED
+	energy_screen.visible = false
+	energy_badge.visible = phase == Phase.MAP or phase == Phase.LEVELS
+	energy_badge.position = MapScreen.ENERGY_POS if phase == Phase.MAP else LevelSelectScreen.ENERGY_POS
 	if phase == Phase.MAP:
 		map_screen.refresh(venues, save)
 	elif phase == Phase.LEVELS:
@@ -113,6 +147,55 @@ func _open_venue(index: int) -> void:
 	_set_phase(Phase.LEVELS)
 
 
+# El jugador quiere jugar un nivel: gasta energía o, si no queda, lo avisa.
+func _request_level(index: int) -> void:
+	if energy.spend_level():
+		_start_level(index)
+	else:
+		wanted_level = index
+		_open_energy(true)
+
+
+func _open_energy(wants_to_play: bool) -> void:
+	energy_screen.open(wants_to_play)
+	_prepare_ad()
+
+
+func _close_energy() -> void:
+	energy_screen.visible = false
+
+
+func _on_energy_play_pressed() -> void:
+	_close_energy()
+	_request_level(wanted_level)
+
+
+func _on_ad_pressed() -> void:
+	if ads.state == Ads.State.READY:
+		ads.show_ad()
+	else:
+		ads.prepare()
+
+
+# Deja listo el siguiente anuncio mientras el panel esté abierto y se pueda ver.
+func _prepare_ad() -> void:
+	if energy_screen.visible and energy.ads_left() > 0 and not energy.is_full():
+		ads.prepare()
+
+
+# Con el panel abierto se puede pasar a poder ver anuncios (al cambiar el día).
+func _on_energy_changed() -> void:
+	if ads != null and ads.state == Ads.State.IDLE:
+		_prepare_ad()
+
+
+func _on_ad_state_changed(state: int) -> void:
+	energy_screen.ad_state = state
+	if state == Ads.State.IDLE:
+		_prepare_ad()
+
+
+# Empieza un nivel sin mirar la energía.
 func _start_level(index: int) -> void:
 	var gameplay := str(venue.get("gameplay", ""))
 	if not gameplays.has(gameplay):
@@ -141,8 +224,11 @@ func _resume() -> void:
 	_set_phase(Phase.PLAYING)
 
 
-# Botón atrás: pantalla anterior; en el nivel, pausa; en el inicio y el mapa, salir.
+# Botón atrás: cierra el panel de energía si está abierto; si no, pantalla anterior; en el nivel, pausa; en el inicio y el mapa, salir.
 func _go_back() -> void:
+	if energy_screen.visible:
+		_close_energy()
+		return
 	match phase:
 		Phase.LOGIN, Phase.MAP:
 			get_tree().quit()
@@ -159,7 +245,10 @@ func _go_back() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			_go_back()
+			# Godot 4.7 lo manda dos veces en el mismo fotograma por cada pulsación.
+			if Engine.get_process_frames() != last_back_frame:
+				last_back_frame = Engine.get_process_frames()
+				_go_back()
 		NOTIFICATION_APPLICATION_PAUSED:
 			_pause()
 
@@ -188,6 +277,7 @@ func _on_level_finished(score: int) -> void:
 
 
 func _process(_delta: float) -> void:
+	energy.update()
 	if auth != null and login_screen.busy != auth.busy:
 		login_screen.busy = auth.busy
 
@@ -199,6 +289,11 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed):
 		return
 	var p: Vector2 = event.position
+	if energy_screen.visible:
+		energy_screen.handle_tap(p)
+		return
+	if energy_badge.handle_tap(p):
+		return
 	match phase:
 		Phase.LOGIN:
 			login_screen.handle_tap(p)

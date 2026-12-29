@@ -1,0 +1,7 @@
+{
+  "max": 10,
+  "recharge_seconds": 300,
+  "level_cost": 1,
+  "ad_points": 2,
+  "ads_per_day": 5
+}

@@ -104,7 +104,7 @@ func _draw_hud() -> void:
 	UiDraw.sprite(self, SpriteFactory.make("hourglass"), HUD_TIME.position + Vector2(18, 17))
 	var seconds := ceili(time_left)
 	var time_color: Color = palette["R"] if seconds <= LOW_TIME else palette["W"]
-	UiDraw.text(self, HUD_TIME.position + Vector2(32, 24), "%d:%02d" % [floori(seconds / 60.0), seconds % 60], UiDraw.MEDIUM, time_color)
+	UiDraw.text(self, HUD_TIME.position + Vector2(32, 24), UiDraw.clock(seconds), UiDraw.MEDIUM, time_color)
 
 
 # Prepara el nivel (mesas, personajes...) a partir de config.

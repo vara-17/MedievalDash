@@ -12,17 +12,17 @@ Juego móvil 2D pixel art estilo Diner Dash. Niveles cortos de servir a clientes
 - scenes/ escenas (.tscn); la principal es scenes/node_2d.tscn
 - scripts/ lógica (.gd), un script por responsabilidad, agrupados por carpeta:
   - node_2d.gd: script del nodo raíz; cambia de pantalla y conecta señales
-  - core/ datos y progreso (SaveData, VenueCatalog)
-  - online/ cuenta y nube (Auth, CloudSave, Firebase, HTTP)
+  - core/ datos y progreso (SaveData, VenueCatalog) y energía (Energy)
+  - online/ cuenta y nube (Auth, CloudSave, Firebase, HTTP) y anuncios (Ads)
   - art/ sprites en texto, SpriteFactory y decorados (fondo, portada)
   - ui/ piezas de interfaz comunes (UiDraw)
   - screens/ una por pantalla: login, mapa, niveles, resultado
   - levels/ jugabilidad: level.gd es la base (tiempo, puntos, marcador); service_level.gd, service_customer.gd, shopper.gd, spot.gd, counter.gd, staff.gd y rack.gd son lo común de atender clientes (cola, sitios, mostradores, quien atiende, estantes); una subcarpeta por tipo de escenario (tavern/, armory/, inn/, infirmary/, bakery/, stable/, alchemy/)
 - assets/sprites, assets/audio, assets/fonts (Pixelify Sans, licencia OFL en OFL.txt)
-- data/ escenarios y niveles (venues.json), reglas de desbloqueo (unlocks.json) y config en JSON
+- data/ escenarios y niveles (venues.json), reglas de desbloqueo (unlocks.json), energía (energy.json), identificadores de AdMob (ads.json) y config en JSON
 - docs/ diseño (DISENO.md) y estado del proyecto (ESTADO.md)
 - tools/ scripts de apoyo: crear los niveles (generate_levels.gd, con los parámetros de level_specs.json), medir su dificultad (balance_levels.gd), el jugador automático que usan los dos (level_bot.gd) y ver los sprites como PNG (preview_sprites.gd)
-- addons/ y plugins/ plugin de Google Sign-In (Godot y fuente Android)
+- addons/ y plugins/ plugins de Google Sign-In y de anuncios (Godot y fuente Android); se compilan con tools/build_android_plugin.sh
 - .claude/agents/ agentes del proyecto: programador-gameplay, balanceador-niveles, artista-pixel, revisor y probador-android
 
 ## Reglas
