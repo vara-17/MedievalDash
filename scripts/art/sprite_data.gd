@@ -2,8 +2,15 @@ class_name SpriteData
 extends RefCounted
 
 # Cada letra es un color de SpriteFactory.PALETTE. "." = transparente. "X" = tinte.
+# Los personajes de 16x16 acaban en los pies (dos últimas filas): añadiendo
+# "_step1" o "_step2" al nombre se obtiene el dibujo dando un paso con cada pie.
+# En los clientes (customer, elf, dwarf) la "Y" es solo el pelo, para cambiarlo.
 
 static func rows(sprite_name: String) -> Array:
+	if sprite_name.ends_with("_step1"):
+		return _step(rows(sprite_name.trim_suffix("_step1")), true)
+	if sprite_name.ends_with("_step2"):
+		return _step(rows(sprite_name.trim_suffix("_step2")), false)
 	match sprite_name:
 		"waiter":
 			return [
@@ -42,6 +49,44 @@ static func rows(sprite_name: String) -> Array:
 				"....KXXXXXXK....",
 				"....KBBKKBBK....",
 				"....KKKKKKKK....",
+			]
+		"elf":
+			return [
+				"................",
+				"....KKKKKKKK....",
+				"...KYYYYYYYYK...",
+				".KKKYSSSSSSYKKK.",
+				".KSSYKSSSSKYSSK.",
+				"..KSYSSSSSSYSK..",
+				"...KYSSRRSSYK...",
+				"...KYKSSSSKYK...",
+				"...KYXXXXXXYK...",
+				"..KXXXXXXXXXXK..",
+				"..KXXXXXXXXXXK..",
+				"..KSXLLLLLLXSK..",
+				"...KKXXXXXXKK...",
+				"....KXXXXXXK....",
+				"....KGGKKGGK....",
+				"....KKKKKKKK....",
+			]
+		"dwarf":
+			return [
+				"................",
+				"................",
+				"................",
+				"....KKKKKKKK....",
+				"...KYYYYYYYYK...",
+				"..KYSSSSSSSSYK..",
+				"..KYSKSSSSKSYK..",
+				"..KYSSSLLSSSYK..",
+				"..KYYYYYYYYYYK..",
+				".KXKYYYKKYYYKXK.",
+				".KXKYYYYYYYYKXK.",
+				".KXXKYYYYYYKXXK.",
+				".KSKBBYYYYBBKSK.",
+				"..KKXXKYYKXXKK..",
+				"...KDDDKKDDDK...",
+				"...KKKKKKKKKK...",
 			]
 		"mug":
 			return [
@@ -392,6 +437,28 @@ static func rows(sprite_name: String) -> Array:
 				".KXXKK....KKXXK.",
 				".KKK........KKK.",
 				"................",
+			]
+		"icon_music":
+			return [
+				"...XXXXX",
+				"...XXXXX",
+				"...X...X",
+				"...X...X",
+				"...X...X",
+				".XXX.XXX",
+				"XXXXXXXX",
+				".XX..XX.",
+			]
+		"icon_sound":
+			return [
+				"...X..X.",
+				"..XX...X",
+				"XXXX.X.X",
+				"XXXX..XX",
+				"XXXX..XX",
+				"XXXX.X.X",
+				"..XX...X",
+				"...X..X.",
 			]
 		"energy_small":
 			return [
@@ -971,6 +1038,22 @@ static func _table() -> Array:
 	return rows
 
 
+# Un paso: la mitad izquierda o derecha de los pies sube un píxel.
+static func _step(source: Array, left_foot: bool) -> Array:
+	var result := source.duplicate()
+	var last := source.size() - 1
+	var half := floori(String(source[0]).length() / 2.0)
+	for y in range(last - 1, last + 1):
+		result[y - 1] = _join_halves(source[y - 1], source[y], left_foot, half)
+	result[last] = _join_halves(source[last], ".".repeat(half * 2), left_foot, half)
+	return result
+
+
+# Fila con la mitad de "raised" (izquierda o derecha) y el resto de "base".
+static func _join_halves(base: String, raised: String, left: bool, half: int) -> String:
+	return raised.left(half) + base.right(half) if left else base.left(half) + raised.right(half)
+
+
 # Copia de un sprite cambiando unas letras por otras ({"U": "G"}).
 static func _recolor(source: Array, swaps: Dictionary) -> Array:
 	var result: Array = []
@@ -996,6 +1079,7 @@ static func _bed(capacity: int, state: String, sleepers: int) -> Array:
 	elif sleepers == 2:
 		for pw in pillows:
 			heads.append(pw.x + floori(pw.y / 2.0) - 3)
+	# La segunda cabeza lleva el pelo en la letra O, para poder darle otro color.
 	var head_rows := ["?YYYY?", "YYYYYY", "YSSSSY", "SKSSKS", "SSSSSS"]
 	var rows: Array = ["K".repeat(w), "K" + "L".repeat(w - 2) + "K", "K" + "B".repeat(w - 2) + "K"]
 	for y in range(3, 22):
@@ -1022,7 +1106,7 @@ static func _bed(capacity: int, state: String, sleepers: int) -> Array:
 				if y >= 3 and y <= 7 and x >= hx and x < hx + 6:
 					var h: String = head_rows[y - 3][x - hx]
 					if h != "?":
-						ch = h
+						ch = "O" if h == "Y" and hx != heads[0] else h
 			row += ch
 		rows.append("KB" + row + "BK")
 	rows.append("K" + "B".repeat(w - 2) + "K")

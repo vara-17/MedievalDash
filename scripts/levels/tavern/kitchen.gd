@@ -4,6 +4,8 @@ extends Node2D
 # Barra donde se preparan las bebidas, una cada vez. Las listas se quedan
 # encima hasta que el tabernero las recoge.
 
+signal dish_ready
+
 const RECT := Rect2(-50, -40, 100, 80)
 const COOK_TIME := 4.0
 const BARREL_POS := Vector2(30, -52)
@@ -30,6 +32,7 @@ func _process(delta: float) -> void:
 		if cook_timer <= 0.0:
 			ready_dishes.append(cooking)
 			cooking = null
+			dish_ready.emit()
 	queue_redraw()
 
 

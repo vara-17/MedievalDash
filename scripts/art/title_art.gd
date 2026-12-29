@@ -75,7 +75,7 @@ func _sprite(tex: Texture2D, center: Vector2) -> void:
 func _draw_sign() -> void:
 	var palette := SpriteFactory.PALETTE
 	for x in [SIGN_RECT.position.x + 30, SIGN_RECT.end.x - 32]:
-		for y in range(0, int(SIGN_RECT.position.y), 6):
+		for y in range(snappedi(int(UiDraw.screen_rect(self).position.y), 6) - 6, int(SIGN_RECT.position.y), 6):
 			draw_rect(Rect2(x, y, 2, 4), palette["A"])
 	draw_rect(SIGN_RECT, palette["K"])
 	draw_rect(SIGN_RECT.grow(-2), palette["B"])

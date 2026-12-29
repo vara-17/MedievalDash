@@ -1,0 +1,50 @@
+{
+  "taberna": [
+    {"icon": "customer", "color": "C", "text": "Toca a un cliente de la cola y después una mesa libre."},
+    {"icon": "waiter", "text": "Toca su mesa para tomarle nota."},
+    {"icon": "mug", "color": "Y", "text": "Recoge la bebida en la barra y toca su mesa para servirla."},
+    {"icon": "coin", "text": "Cuando termine, tócalo para cobrar. Si su barra se vacía, se va sin pagar."},
+    {"icon": "hourglass", "text": "¡No esperes! Toca varias cosas seguidas y el tabernero las hará en orden."}
+  ],
+  "armeria": [
+    {"icon": "customer", "color": "C", "text": "Lleva a cada cliente a un mostrador. El bocadillo dice qué quiere."},
+    {"icon": "sword", "text": "Si quiere comprar, coge el objeto del estante y dáselo."},
+    {"icon": "shield", "broken": true, "text": "Si el objeto está roto, recógelo y llévalo al yunque."},
+    {"icon": "anvil", "text": "Cuando esté arreglado, recógelo del yunque y devuélveselo."},
+    {"icon": "smith", "text": "El herrero solo lleva un objeto cada vez."}
+  ],
+  "posada": [
+    {"icon": "customer", "color": "C", "text": "Lleva a cada huésped a una cama hecha."},
+    {"icon": "bed_sleep", "color": "C", "text": "Dormirá un rato. Al despertarse, toca la cama para cobrarle."},
+    {"icon": "bed_unmade", "color": "U", "text": "Tócala otra vez para hacerla: sin hacer, no duerme nadie. Con dos toques seguidos, cobras y la haces."},
+    {"icon": "bed_double_sleep2", "color": "C", "text": "Los grupos de 2 necesitan una cama doble, y pagan los dos."}
+  ],
+  "enfermeria": [
+    {"icon": "customer", "color": "C", "text": "Solo se atiende al primero de la cola, el que está en el mostrador."},
+    {"icon": "potion", "text": "Si quiere comprar, coge su medicina del estante y llévala al mostrador."},
+    {"icon": "stretcher", "text": "Si viene a curarse, tócalo y después toca una camilla libre."},
+    {"icon": "bandage", "text": "Llévale a la camilla la medicina que pide y espera a que se recupere."},
+    {"icon": "coin", "text": "Cuando se levante, tócalo para cobrar."}
+  ],
+  "panaderia": [
+    {"icon": "customer", "color": "C", "text": "Lleva a cada cliente a un mostrador. El bocadillo dice qué quiere."},
+    {"icon": "bread_raw", "text": "Coge la masa del estante y toca un horno vacío para meterla."},
+    {"icon": "bread", "text": "Cuando esté hecho, sácalo del horno y dáselo a quien lo haya pedido."},
+    {"icon": "burnt", "text": "¡No lo olvides dentro! Si se quema, tendrás que limpiar el horno."},
+    {"icon": "baker", "text": "Truco: puedes hornear antes de que te lo pidan."}
+  ],
+  "establo": [
+    {"icon": "customer", "color": "C", "text": "Lleva a cada viajero a una cuadra. Allí deja su caballo."},
+    {"icon": "horse", "color": "C", "text": "El bocadillo dice qué pide el caballo. En pequeño, lo que pedirá después."},
+    {"icon": "hay", "text": "Cógelo del estante y toca la cuadra para dárselo. Se lleva de uno en uno."},
+    {"icon": "brush", "text": "Para cepillarlo, el mozo se queda con él un momento."},
+    {"icon": "coin", "text": "Cuando el caballo tenga todo, toca a su dueño para cobrar."}
+  ],
+  "alquimista": [
+    {"icon": "flask", "color": "R", "text": "Lleva a cada cliente a un mostrador. El bocadillo dice qué poción quiere y sus 2 ingredientes."},
+    {"icon": "mushroom", "text": "Coge los 2 ingredientes de los estantes. Puedes llevarlos a la vez."},
+    {"icon": "cauldron_icon", "color": "N", "text": "Toca un caldero vacío para echarlos y espera a que hierva."},
+    {"icon": "flask", "color": "N", "text": "Recoge la poción y dásela a quien la haya pedido."},
+    {"icon": "alchemist", "text": "Si la mezcla sale mal (¡Puaj!), toca el caldero para vaciarlo."}
+  ]
+}

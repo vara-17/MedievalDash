@@ -37,6 +37,17 @@ static func text(canvas: CanvasItem, pos: Vector2, value: String, size: int, col
 	canvas.draw_string(font, pos, value, align, width, size, color)
 
 
+# Toda la pantalla, en las coordenadas de "canvas". En móviles alargados sobra
+# sitio a los lados del área de juego (640x360), que va centrada.
+static func screen_rect(canvas: CanvasItem) -> Rect2:
+	return canvas.get_global_transform().affine_inverse() * canvas.get_viewport_rect()
+
+
+# Oscurece toda la pantalla, detrás de un panel.
+static func dim_screen(canvas: CanvasItem) -> void:
+	canvas.draw_rect(screen_rect(canvas), Color(0, 0, 0, 0.6))
+
+
 # Minutos y segundos ("4:05").
 static func clock(seconds: int) -> String:
 	return "%d:%02d" % [floori(seconds / 60.0), seconds % 60]

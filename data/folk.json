@@ -1,0 +1,16 @@
+{
+  "kinds": {
+    "human": {"sprite": "customer", "hair": ["Y", "B", "O", "D"]},
+    "elf": {"sprite": "elf", "hair": ["Z", "Y", "L"]},
+    "dwarf": {"sprite": "dwarf", "hair": ["O", "B", "A", "Y"]}
+  },
+  "venues": {
+    "taberna": ["human", "dwarf", "human", "elf", "human", "dwarf", "human"],
+    "armeria": ["human", "dwarf", "dwarf", "human", "elf", "dwarf", "human"],
+    "posada": ["human", "elf", "human", "dwarf", "human", "human", "elf"],
+    "enfermeria": ["human", "elf", "human", "dwarf", "human", "elf", "human"],
+    "panaderia": ["human", "human", "dwarf", "human", "elf", "human", "dwarf"],
+    "establo": ["human", "elf", "human", "human", "dwarf", "elf", "human"],
+    "alquimista": ["elf", "human", "elf", "human", "dwarf", "elf", "human"]
+  }
+}

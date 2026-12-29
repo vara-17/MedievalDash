@@ -39,13 +39,17 @@ func _create_customer(data: Dictionary) -> ServiceCustomer:
 
 
 # Tocar una cama encola "cobrar o hacer la cama", salvo si se está eligiendo
-# cama para un huésped y esa le vale.
+# cama para un huésped y esa le vale. Si está lista pero el grupo no cabe, solo
+# avisa con un sonido.
 func _tap_station(p: Vector2) -> bool:
 	for s in spots:
 		if not s.tap_rect().has_point(p):
 			continue
 		if selected != null and s.accepts(selected):
 			return false
+		if selected != null and s.customer == null and (s as Bed).made:
+			sound.emit("denied")
+			return true
 		staff.add_action(s.staff_position(), _use_bed.bind(s))
 		return true
 	return false
@@ -64,6 +68,7 @@ func _use_bed(b: Bed) -> void:
 			g.pay()
 	elif not b.made:
 		staff.work(float(config["make_time"]), b.make)
+		sound.emit("work")
 
 
 func _on_customer_gone(c: ServiceCustomer, paid: bool) -> void:

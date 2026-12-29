@@ -4,6 +4,9 @@ extends Node2D
 # Horno: hornea una masa cada vez. Al estar lista aguanta un rato
 # ("burn_time"); si no se saca a tiempo se quema y hay que limpiarlo.
 
+signal baked
+signal burned
+
 enum State { EMPTY, BAKING, READY, BURNT }
 
 const RECT := Rect2(-32, -32, 64, 64)
@@ -34,10 +37,12 @@ func _process(delta: float) -> void:
 			if timer >= bake_time:
 				state = State.READY
 				timer = 0.0
+				baked.emit()
 		State.READY:
 			timer += delta
 			if timer >= burn_time:
 				state = State.BURNT
+				burned.emit()
 	queue_redraw()
 
 

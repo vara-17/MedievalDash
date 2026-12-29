@@ -41,6 +41,8 @@ func _setup_stations() -> void:
 		c.position = Vector2(CAULDRON_X, y)
 		c.recipes = venue["recipes"]
 		c.brew_time = float(config["brew_time"])
+		c.brewed.connect(sound.emit.bind("ready"))
+		c.spoiled.connect(sound.emit.bind("burnt"))
 		add_child(c)
 		cauldrons.append(c)
 
@@ -73,8 +75,9 @@ func _tap_station(p: Vector2) -> bool:
 	return false
 
 
-func _take_from_rack(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> bool:
 	(staff as Alchemist).add_ingredient(r.item)
+	return true
 
 
 # Sin llenar: echa los ingredientes que lleva. Lista: coge la poción y, si traía
@@ -83,15 +86,19 @@ func _use_cauldron(c: Cauldron) -> void:
 	var alchemist := staff as Alchemist
 	match c.state:
 		Cauldron.State.FILLING:
-			c.add(alchemist.ingredients)
+			if not alchemist.ingredients.is_empty():
+				c.add(alchemist.ingredients)
+				sound.emit("splash")
 		Cauldron.State.READY:
 			if alchemist.potion != "":
 				return
 			var recipe := c.take()
 			c.add(alchemist.ingredients)
 			alchemist.carry_potion(recipe, _potion_tex(recipe))
+			sound.emit("pickup")
 		Cauldron.State.SPOILED:
 			staff.work(float(venue["clean_time"]), c.take)
+			sound.emit("work")
 
 
 func _serve(c: ServiceCustomer) -> void:

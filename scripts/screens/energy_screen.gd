@@ -69,7 +69,7 @@ func _ad_allowed() -> bool:
 
 func _draw() -> void:
 	var palette := SpriteFactory.PALETTE
-	draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color(0, 0, 0, 0.6))
+	UiDraw.dim_screen(self)
 	UiDraw.parchment(self, PANEL)
 	var empty := not energy.can_play()
 	_line(92, "¡Sin energía!" if empty else "Energía", UiDraw.LARGE, palette["R"] if empty else palette["B"])

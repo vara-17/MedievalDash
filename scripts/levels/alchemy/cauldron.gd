@@ -5,6 +5,9 @@ extends Node2D
 # las recetas del escenario. Si la mezcla no es ninguna receta sale un potingue
 # que hay que tirar.
 
+signal brewed
+signal spoiled
+
 enum State { FILLING, BREWING, READY, SPOILED }
 
 const CAPACITY := 2
@@ -45,7 +48,12 @@ func _process(delta: float) -> void:
 	if state == State.BREWING:
 		timer += delta
 		if timer >= brew_time:
-			state = State.SPOILED if potion == "" else State.READY
+			if potion == "":
+				state = State.SPOILED
+				spoiled.emit()
+			else:
+				state = State.READY
+				brewed.emit()
 	queue_redraw()
 
 

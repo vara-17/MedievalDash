@@ -21,7 +21,10 @@ Llega > espera cama > se acuesta > duerme ("sleep_time", sin perder paciencia) >
 - Una cama deshecha no admite a nadie hasta que se hace
 - Tocar una cama encola "cobrar si está despierto; si no hay nadie y está deshecha, hacerla" (dos toques seguidos = cobrar y hacer)
 - Precio por persona: "price" del escenario
-- Preparado para grupos: cada cliente puede traer "party" (1 o 2 personas) y cada cama tiene capacidad ("beds": [1, 2, ...]; 1 individual, 2 doble). Un grupo cabe en una cama de su capacidad o mayor; paga por persona. De momento todos los niveles son individuales
+- Grupos: cada cliente puede traer "party" (1 o 2 personas) y cada cama tiene capacidad ("beds": [1, 2, ...]; 1 individual, 2 doble). Un grupo cabe en una cama de su capacidad o mayor y paga por persona.
+  Una persona sola también puede ir a una doble, pero entonces no queda para los grupos
+- Los niveles 1-3 son individuales. Los grupos empiezan en el nivel 4, con una cama doble, y llegan a ser la mitad de los clientes, con tres dobles
+- Con un grupo elegido, tocar una cama individual lista suena a "no se puede" y el grupo sigue elegido
 ## Enfermería: cola con mostrador
 La cola acaba en un mostrador y solo se atiende al primero (el que está en el mostrador); los demás esperan.
 Al llegar al mostrador su paciencia pasa a "desk_patience".
@@ -45,9 +48,14 @@ Llega > espera sitio > va al mostrador > pide una poción > se la dan > paga ("p
 - Cada poción sale de mezclar 2 ingredientes en un caldero ("recipes"; el orden da igual). El bocadillo muestra la poción y sus ingredientes
 - El alquimista lleva hasta 2 ingredientes a la vez (con un tercero suelta el primero) o una poción
 - Al echar el segundo ingrediente hierve ("brew_time"). Lo listo no se estropea. Una mezcla sin receta sale mal y hay que vaciar el caldero ("clean_time")
+## Personajes
+- Clientes: humanos, elfos y enanos, con varios colores de pelo. Es solo el aspecto: todos piden, esperan y pagan igual
+- Cada zona tiene su mezcla, que se repite en orden (data/folk.json): más enanos en la armería, más elfos en el alquimista... Un nivel trae siempre a la misma gente
+- Los dos de un grupo llevan la ropa del mismo color
+- Al andar, clientes y trabajadores alternan los pies con un saltito. Los pasos salen del sprite quieto (nombre + "_step1" o "_step2"), así que un personaje nuevo no necesita más dibujos
 ## Niveles fijos
 Cada nivel tiene su lista de clientes en data/venues.json ("customers"): cuándo llega cada uno ("at", segundos)
-y qué pide ("item", "needs"; "repair" o "treat" si es reparación o cura). Siempre salen igual, en el mismo orden.
+y qué pide ("item", "needs"; "repair" o "treat" si es reparación o cura; "party" si es un grupo). Siempre salen igual, en el mismo orden.
 Si la cola está llena, el siguiente espera en la puerta. El nivel acaba al irse el último cliente o al agotarse el tiempo.
 Los estantes de la armería son los objetos que algún cliente viene a comprar.
 ## Dificultad de los niveles
@@ -70,7 +78,21 @@ Los fáciles también deben dar 3 estrellas al jugador lento (0,9 s de reacción
 ## Pausa y botón atrás
 - En el nivel, el botón "Pausa" congela todo (tiempo, clientes, personaje) y abre Continuar / Repetir / Salir
 - Botón atrás de Android (Escape en el ordenador): pantalla anterior; en el nivel abre la pausa y en la pausa sigue; en el inicio y el mapa sale del juego
-- Si la app pasa a segundo plano (llamada, botón de inicio, pantalla apagada) el nivel se pausa
+- Si la app pasa a segundo plano (llamada, botón de inicio, pantalla apagada) el nivel se pausa y el sonido se calla
+## Pantallas alargadas
+- El juego se dibuja siempre en un área de 640x360, centrada en la pantalla. Lo que sobra a los lados (o arriba y abajo en pantallas más cuadradas, como una tableta) se rellena con el decorado:
+  más prado en el mapa, más pared y suelo en el inicio y la lista de niveles, y las paredes laterales del local dentro del nivel
+## Guía de cada zona
+- La primera vez que se juega en una zona sale un cartel con 4 o 5 pasos (dibujo y frase) y el nivel espera parado hasta tocar "¡A jugar!"
+- Se puede volver a ver con el botón "Ayuda" de la lista de niveles. El botón atrás también lo cierra
+- Textos en data/guides.json. Las guías ya vistas se guardan en el dispositivo (user://settings.json), no en la cuenta
+## Música y sonido
+- Una canción por zona y otra para el inicio y el mapa; se repiten sin corte. En la pausa y el resultado suena la de la zona, más baja
+- Efectos: elegir y sentar a un cliente, apuntar una acción, coger, servir, plato o arreglo listo, llamada de quien vuelve a necesitar atención, cobrar,
+  cliente que se va enfadado, comida quemada o mezcla estropeada, últimos 10 segundos, estrellas, ganar y perder
+- Botones para quitar la música y los efectos, por separado, en el mapa y en la pausa. Se guardan en el dispositivo
+- Volúmenes en data/audio.json. Los sonidos los crea tools/generate_audio.gd a partir de texto (melodías propias en tools/music_scores.json);
+  para cambiar uno se edita y se vuelve a crear con --only=nombre
 ## Desbloqueo de niveles y zonas
 Cuentan las estrellas de todas las zonas juntas (7 zonas x 15 niveles x 3 = 315). Reglas en data/unlocks.json.
 Además, para abrir un nivel hay que tener al menos 1 estrella en el anterior de su zona. Un nivel ya superado nunca se vuelve a cerrar.

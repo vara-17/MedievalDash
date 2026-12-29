@@ -8,6 +8,9 @@ extends Node2D
 # una barra de progreso y al terminar llama a "on_done".
 # Lo que lleva encima lo pinta la subclase.
 
+# Se ha apuntado una acción nueva en la cola.
+signal action_added
+
 const SPEED := 180.0
 const MAX_ACTIONS := 6
 const MARKER_RADIUS := 7.0
@@ -19,7 +22,7 @@ var sprite_name: String = ""
 # Acciones pendientes: {"pos": Vector2, "callback": Callable, "about": Object}.
 # "about" es a quién se refiere (un cliente), para poder cancelarla si se va.
 var actions: Array[Dictionary] = []
-var tex: Texture2D
+var body: WalkCycle
 var work_time: float = 0.0
 var work_left: float = 0.0
 var work_done: Callable = Callable()
@@ -27,13 +30,14 @@ var work_done: Callable = Callable()
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	tex = SpriteFactory.make(sprite_name)
+	body = WalkCycle.new(sprite_name)
 
 
 func add_action(p: Vector2, callback: Callable = Callable(), about: Object = null) -> void:
 	if actions.size() >= MAX_ACTIONS:
 		return
 	actions.append({"pos": p, "callback": callback, "about": about})
+	action_added.emit()
 
 
 # Se queda trabajando "seconds" segundos antes de seguir con la cola.
@@ -79,6 +83,7 @@ func _process(delta: float) -> void:
 			var cb: Callable = action["callback"]
 			if cb.is_valid():
 				cb.call()
+	body.update(position, delta)
 	queue_redraw()
 
 
@@ -89,8 +94,7 @@ func _draw() -> void:
 		var repeats: int = seen.get(pos, 0)
 		seen[pos] = repeats + 1
 		_draw_marker(pos - position + MARKER_SHIFT * repeats, i + 1)
-	if tex != null:
-		draw_texture_rect(tex, SpriteFactory.rect_centered(tex, Vector2.ZERO), false)
+	body.draw(self)
 	_draw_carried()
 	if work_left > 0.0:
 		UiDraw.progress_bar(self, WORK_BAR, 1.0 - work_left / work_time, SpriteFactory.PALETTE["C"])

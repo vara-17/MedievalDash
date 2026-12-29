@@ -13,12 +13,16 @@
 - Escenarios en data/venues.json: taberna, armería, posada, enfermería, panadería, establo y alquimista, con 15 niveles cada uno de fácil a extremo; progreso guardado por escenario
 - Desbloqueo por estrellas totales (data/unlocks.json): niveles 1-10 progresivos y 11-15 para quien consigue casi todas
 - Energía para jugar niveles (tope 10, 1 punto cada 5 minutos) y anuncios con recompensa (+2, 5 al día)
+- Icono de la app: tabernero con jarra, con capas para Android (también con tema) y versión para Google Play
+- Música por zona y efectos de sonido, creados por tools/generate_audio.gd; se quitan por separado en el mapa y en la pausa
+- Guía de cada zona la primera vez que se juega en ella, y con el botón "Ayuda" de la lista de niveles
+- Juego centrado en pantallas alargadas, con el decorado llenando los lados
+- Elfos y enanos entre los clientes, colores de pelo y animación al andar de clientes y trabajadores
+- Posada: grupos de 2 y camas dobles desde el nivel 4
 ## Siguiente
 - Anuncios reales: crear la app y el bloque de anuncios con recompensa en AdMob, poner sus identificadores en data/ads.json ("android") y crear allí el mensaje de consentimiento. Falta también un botón para cambiar ese consentimiento, que Google pide en Europa
 - Tienda: comprar energía y lo que se decida
-- Probar a mano la dificultad de los niveles y las 3 zonas nuevas en el móvil
-- Posada: niveles con grupos de 2 y camas dobles
-- Más variedad de clientes (humano, enano, elfo) y 2 frames de animación
+- Probar a mano en el móvil la dificultad de los niveles, las 3 zonas nuevas y el volumen de la música y los efectos
 - Propinas por rapidez
 ## Bugs conocidos
 - Ninguno

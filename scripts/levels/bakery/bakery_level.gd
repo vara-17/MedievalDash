@@ -45,6 +45,8 @@ func _setup_stations() -> void:
 		o.position = Vector2(OVEN_X, y)
 		o.bake_time = float(config["bake_time"])
 		o.burn_time = float(config["burn_time"])
+		o.baked.connect(sound.emit.bind("ready"))
+		o.burned.connect(sound.emit.bind("burnt"))
 		add_child(o)
 		ovens.append(o)
 
@@ -72,8 +74,9 @@ func _tap_station(p: Vector2) -> bool:
 
 
 # Coge masa; si llevaba otra cosa, la tira.
-func _take_from_rack(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> bool:
 	(staff as Baker).carry(r.item.trim_suffix(Oven.RAW_SUFFIX), true)
+	return true
 
 
 # Vacío: mete la masa. Listo: saca el producto y, si traía masa, la deja dentro.
@@ -85,15 +88,19 @@ func _use_oven(o: Oven) -> void:
 			if baker.carry_raw:
 				o.put(baker.carry_item)
 				baker.carry("", false)
+				sound.emit("serve")
 		Oven.State.READY:
 			if baker.carry_raw:
 				var dough := baker.carry_item
 				baker.carry(o.take(), false)
 				o.put(dough)
+				sound.emit("pickup")
 			elif baker.is_empty_handed():
 				baker.carry(o.take(), false)
+				sound.emit("pickup")
 		Oven.State.BURNT:
 			staff.work(float(venue["clean_time"]), o.take)
+			sound.emit("work")
 
 
 func _serve(c: ServiceCustomer) -> void:

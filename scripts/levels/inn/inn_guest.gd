@@ -22,6 +22,7 @@ func _tick_at_spot(delta: float) -> void:
 		if sleep_timer <= 0.0:
 			step = Step.PAYING
 			reset_patience()
+			called.emit()
 	else:
 		lose_patience(delta)
 
@@ -46,7 +47,9 @@ func _draw() -> void:
 
 func _hint_text() -> String:
 	if state == State.QUEUED:
-		return "Elige cama" if selected else "Toca: alojar"
+		if not selected:
+			return "Toca: alojar"
+		return "Elige cama" if party == 1 else "Cama doble"
 	if step == Step.PAYING:
 		return "Toca: cobrar"
 	return ""

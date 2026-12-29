@@ -28,6 +28,7 @@ func _tick_at_spot(delta: float) -> void:
 		if eat_timer <= 0.0:
 			step = Step.PAYING
 			reset_patience()
+			called.emit()
 	else:
 		lose_patience(delta)
 

@@ -4,6 +4,8 @@ extends Node2D
 # Yunque: arregla de uno en uno los objetos rotos que trae el herrero.
 # Los arreglados se quedan al lado hasta que el herrero los recoge.
 
+signal repaired
+
 const RECT := Rect2(-32, -32, 64, 64)
 const READY_OFFSET := Vector2(44, -8)
 const READY_GAP := 30.0
@@ -30,6 +32,7 @@ func _process(delta: float) -> void:
 		if timer <= 0.0:
 			ready_items.append(working)
 			working = null
+			repaired.emit()
 	queue_redraw()
 
 

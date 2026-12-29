@@ -12,8 +12,9 @@ signal account_pressed
 
 const TOP_BAR_HEIGHT := 40.0
 const TOTAL_STAR_POS := Vector2(80, 20)
-# Dónde va el marcador de energía, que pone node_2d.gd.
+# Dónde van el marcador de energía y los botones de sonido, que pone node_2d.gd.
 const ENERGY_POS := Vector2(184, 1)
+const SOUND_POS := Vector2(556, 322)
 const NAME_WIDTH := 172.0
 const BTN_ACCOUNT := Rect2(470, 6, 160, 28)
 const CARD_SIZE := Vector2(130, 46)
@@ -26,10 +27,14 @@ const ROAD_STEP := 12.0
 const ROAD_BEND := 24.0
 const TREES := [
 	Vector2(158, 72), Vector2(322, 70), Vector2(484, 74), Vector2(30, 222),
-	Vector2(52, 300), Vector2(612, 226), Vector2(588, 306), Vector2(240, 342),
+	Vector2(52, 300), Vector2(612, 226), Vector2(574, 276), Vector2(240, 342),
 	Vector2(400, 342), Vector2(22, 344),
+	# Fuera del área de juego: solo se ven en pantallas alargadas.
+	Vector2(-44, 120), Vector2(-70, 262), Vector2(686, 140), Vector2(706, 286),
 ]
-const TUFT_COUNT := 70
+# Matas de hierba, repartidas también por lo que se ve en pantallas alargadas.
+const TUFT_AREA := Rect2(-200, 46, 1040, 400)
+const TUFT_COUNT := 150
 const TUFT_SEED := 7
 
 var venues: Array = []
@@ -56,8 +61,7 @@ func _ready() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = TUFT_SEED
 	for i in TUFT_COUNT:
-		tufts.append(Vector2(rng.randf_range(0, 640), rng.randf_range(TOP_BAR_HEIGHT + 6, 356)))
-	get_viewport().size_changed.connect(queue_redraw)
+		tufts.append(TUFT_AREA.position + TUFT_AREA.size * Vector2(rng.randf(), rng.randf()))
 
 
 # Se llama al entrar en el mapa, para reflejar el progreso actual.
@@ -91,8 +95,7 @@ func _draw() -> void:
 	if save == null:
 		return
 	var palette := SpriteFactory.PALETTE
-	var view := get_viewport_rect().size
-	draw_rect(Rect2(Vector2.ZERO, view), palette["G"])
+	draw_rect(UiDraw.screen_rect(self), palette["G"])
 	for t in tufts:
 		draw_rect(Rect2(t, Vector2(2, 2)), palette["N"])
 		draw_rect(Rect2(t + Vector2(3, -2), Vector2(2, 4)), palette["N"])
@@ -102,14 +105,16 @@ func _draw() -> void:
 		draw_texture_rect(tree_tex, SpriteFactory.rect_centered(tree_tex, pos), false)
 	for i in venues.size():
 		_draw_venue(i)
-	_draw_top_bar(view.x)
+	_draw_top_bar()
 
 
-func _draw_top_bar(width: float) -> void:
+func _draw_top_bar() -> void:
 	var palette := SpriteFactory.PALETTE
 	var font := ThemeDB.fallback_font
-	draw_rect(Rect2(0, 0, width, TOP_BAR_HEIGHT), palette["D"])
-	draw_rect(Rect2(0, TOP_BAR_HEIGHT - 3, width, 3), palette["K"])
+	var bar := UiDraw.screen_rect(self)
+	bar.end.y = TOP_BAR_HEIGHT
+	draw_rect(bar, palette["D"])
+	draw_rect(Rect2(bar.position.x, TOP_BAR_HEIGHT - 3, bar.size.x, 3), palette["K"])
 	draw_string(font, Vector2(14, 27), "Mapa", HORIZONTAL_ALIGNMENT_LEFT, -1, UiDraw.MEDIUM, palette["Y"])
 	UiDraw.small_star(self, TOTAL_STAR_POS, true)
 	var total := "%d/%d" % [VenueCatalog.earned_stars(venues, save), VenueCatalog.max_stars(venues)]

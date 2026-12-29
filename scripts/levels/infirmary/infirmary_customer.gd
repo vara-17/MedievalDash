@@ -49,6 +49,7 @@ func _tick_at_spot(delta: float) -> void:
 			step = Step.PAYING
 			position = (spot as Stretcher).stand_position()
 			reset_patience()
+			called.emit()
 	else:
 		lose_patience(delta)
 

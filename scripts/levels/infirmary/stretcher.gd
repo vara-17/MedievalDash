@@ -48,7 +48,7 @@ func _draw() -> void:
 		return
 	if patient_for != c:
 		patient_for = c
-		patient_tex = SpriteFactory.make("stretcher_patient", {"X": c.color})
+		patient_tex = SpriteFactory.make("stretcher_patient", {"X": c.color, "Y": c.person(0)["hair"]})
 	UiDraw.sprite(self, patient_tex, Vector2.ZERO)
 	if c.step == InfirmaryCustomer.Step.RECOVERING:
 		UiDraw.progress_bar(self, RECOVER_BAR, 1.0 - c.recover_timer / c.recover_time, SpriteFactory.PALETTE["N"])

@@ -28,6 +28,8 @@ func start(tree: SceneTree) -> void:
 	var save := SaveData.new()
 	save.path = "user://balance_save_%d.json" % OS.get_process_id()
 	main.save = save
+	main.audio.music_on = false
+	main.audio.sfx_on = false
 	# Sin dibujar va mucho más rápido.
 	main.visible = false
 	await tree.process_frame
@@ -85,7 +87,7 @@ func _tap(p: Vector2) -> void:
 	var ev := InputEventMouseButton.new()
 	ev.pressed = true
 	ev.button_index = MOUSE_BUTTON_LEFT
-	ev.position = p
+	ev.position = main.to_global(p)
 	main._input(ev)
 
 
@@ -100,12 +102,8 @@ func _bot_step(lv) -> void:
 					_tap(front.position)
 					_tap(sp.position)
 					break
-	elif not lv.queue.is_empty():
-		for sp in lv.spots:
-			if sp.accepts(lv.queue[0]):
-				_tap(lv.queue[0].position)
-				_tap(sp.position)
-				break
+	else:
+		_seat(lv)
 	if not lv.staff.actions.is_empty() or lv.staff.work_left > 0.0:
 		idle_since = -1.0
 		return
@@ -128,6 +126,20 @@ func _bot_step(lv) -> void:
 		_alchemy(lv)
 	else:
 		_armory(lv)
+
+# Sienta al primero de la cola que quepa en algún sitio libre, en el más
+# pequeño que le valga (una cama doble se guarda para los grupos si se puede).
+func _seat(lv) -> void:
+	for c in lv.queue:
+		var best: Spot = null
+		for sp in lv.spots:
+			if sp.accepts(c) and (best == null or sp.capacity < best.capacity):
+				best = sp
+		if best != null:
+			_tap(c.position)
+			_tap(best.position)
+			return
+
 
 func _at_spot(lv) -> Array:
 	return lv.customers.filter(func(c): return c.state == ServiceCustomer.State.AT_SPOT)

@@ -60,7 +60,7 @@ func _check_sleeper() -> InnGuest:
 	if g != null and made:
 		made = false
 		var sprite_name := "bed_sleep" if capacity == 1 else "bed_double_sleep%d" % g.party
-		sleeper_tex = SpriteFactory.make(sprite_name, {"X": g.color})
+		sleeper_tex = SpriteFactory.make(sprite_name, {"X": g.color, "Y": g.person(0)["hair"], "O": g.person(1)["hair"]})
 	return g
 
 

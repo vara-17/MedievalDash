@@ -94,8 +94,9 @@ func _tap_station(p: Vector2) -> bool:
 	return false
 
 
-func _take_from_rack(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> bool:
 	(staff as Healer).carrying = r.item
+	return true
 
 
 # En el mostrador: si el primero viene a comprar y se lleva su medicina, paga y se va.
@@ -114,6 +115,7 @@ func _serve(c: ServiceCustomer) -> void:
 	if ic.is_waiting_medicine() and healer.carrying == ic.item:
 		healer.carrying = ""
 		ic.give_medicine()
+		sound.emit("serve")
 	elif ic.is_paying():
 		ic.pay()
 

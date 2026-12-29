@@ -29,6 +29,7 @@ func _tick_at_spot(delta: float) -> void:
 	if care_timer <= 0.0:
 		step = Step.PAYING if needs.is_empty() else Step.WAITING
 		reset_patience()
+		called.emit()
 
 
 # Lo que pide ahora ("" si nada).

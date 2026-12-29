@@ -23,6 +23,7 @@ func _staff_start() -> Vector2:
 func _create_stations() -> void:
 	anvil = Anvil.new()
 	anvil.position = ANVIL_POS
+	anvil.repaired.connect(sound.emit.bind("ready"))
 	add_child(anvil)
 
 
@@ -62,10 +63,12 @@ func _tap_station(p: Vector2) -> bool:
 
 # Coge un objeto nuevo del estante. Si ya llevaba otro nuevo, lo cambia;
 # si lleva el de un cliente, no lo suelta.
-func _take_from_rack(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> bool:
 	var smith := staff as Smith
-	if smith.carry_owner == null:
-		smith.carry(r.item, null, false)
+	if smith.carry_owner != null:
+		return false
+	smith.carry(r.item, null, false)
+	return true
 
 
 # Deja en el yunque el objeto roto que lleva, o recoge uno ya arreglado.
@@ -75,9 +78,11 @@ func _use_anvil() -> void:
 	if smith.carry_owner != null and smith.carry_broken:
 		anvil.add_repair(smith.carry_owner)
 		smith.carry("", null, false)
+		sound.emit("anvil")
 	elif _free_hands() and not anvil.ready_items.is_empty():
 		var c := anvil.take_ready()
 		smith.carry(c.item, c, false)
+		sound.emit("pickup")
 
 
 # Deja las manos libres si hace falta: un objeto nuevo del estante se devuelve
@@ -98,6 +103,7 @@ func _serve(c: ServiceCustomer) -> void:
 				if _free_hands():
 					smith.carry(ac.item, ac, true)
 					ac.hand_over()
+					sound.emit("pickup")
 			elif smith.carry_owner == null and smith.carry_item == ac.item:
 				_charge(ac)
 		ArmoryCustomer.Step.REPAIRING:

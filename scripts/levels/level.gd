@@ -7,6 +7,8 @@ extends Node2D
 
 signal finished(score: int)
 signal pause_pressed
+# Pide un efecto de sonido por su nombre (assets/audio/sfx).
+signal sound(sound_name: String)
 
 const BTN_PAUSE := Rect2(285, 6, 70, 28)
 const HUD_SCORE := Rect2(4, 3, 266, 34)
@@ -46,11 +48,14 @@ func start(level_venue: Dictionary, level_config: Dictionary, level_number: int)
 func _process(delta: float) -> void:
 	if not running:
 		return
+	var seconds_before := ceili(time_left)
 	time_left -= delta
 	if time_left <= 0.0:
 		time_left = 0.0
 		end_level()
 		return
+	if ceili(time_left) != seconds_before and seconds_before <= LOW_TIME + 1:
+		sound.emit("tick")
 	_tick(delta)
 	queue_redraw()
 

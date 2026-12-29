@@ -6,15 +6,19 @@ extends Node2D
 # Lo que pasa en el sitio (pedir, comer, reparar...) lo decide la subclase.
 
 signal left(who: ServiceCustomer, paid: bool)
+# Vuelve a necesitar que le atiendan (se ha despertado, ha terminado de beber...).
+signal called
 
 enum State { QUEUED, WALKING, AT_SPOT }
 
 const SPEED := 120.0
-const HINT_POS := Vector2(-60, 30)
-const HINT_WIDTH := 120.0
+const HINT_POS := Vector2(-80, 30)
+const HINT_WIDTH := 160.0
 const PATIENCE_BAR := Rect2(-17, -31, 34, 7)
-# Dónde se pinta la segunda persona de un grupo de 2, detrás de la primera.
-const PARTNER_OFFSET := Vector2(10, -6)
+# Dónde se pinta cada persona de un grupo de 2; la segunda, detrás.
+const PAIR_OFFSETS := [Vector2(8, 0), Vector2(-10, -4)]
+const SELECT_RADIUS := 22.0
+const PAIR_SELECT_RADIUS := 28.0
 
 var state: int = State.QUEUED
 var spot: Spot = null
@@ -22,18 +26,28 @@ var queue_pos: Vector2
 var selected: bool = false
 # Personas del grupo (1 o 2); se pintan juntas y ocupan un sitio con esa capacidad.
 var party: int = 1
+# Aspecto de cada persona del grupo (Folk.pick). Sin él, un cliente normal.
+var people: Array[Dictionary] = []
+# Color de la ropa; en un grupo, todos la llevan igual.
 var color: Color = Color.from_hsv(randf(), 0.5, 1.0)
 var max_patience: float = 25.0
 var patience: float = 25.0
 # Paciencia al llegar al sitio (la de la cola es la inicial).
 var spot_patience: float = 20.0
 var gone: bool = false
-var body_tex: Texture2D
+var bodies: Array[WalkCycle] = []
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	body_tex = SpriteFactory.make("customer", {"X": color})
+	for i in party:
+		var look := person(i)
+		bodies.append(WalkCycle.new(str(look["sprite"]), {"X": color, "Y": look["hair"]}, i))
+
+
+# Aspecto de la persona "i" del grupo.
+func person(i: int) -> Dictionary:
+	return people[i] if i < people.size() else {"sprite": "customer", "hair": SpriteFactory.PALETTE["Y"]}
 
 
 func _process(delta: float) -> void:
@@ -49,6 +63,8 @@ func _process(delta: float) -> void:
 				_on_arrived()
 		State.AT_SPOT:
 			_tick_at_spot(delta)
+	for body in bodies:
+		body.update(position, delta)
 	queue_redraw()
 
 
@@ -79,11 +95,9 @@ func leave(paid: bool) -> void:
 
 func _draw() -> void:
 	if selected:
-		draw_arc(Vector2.ZERO, 22.0, 0.0, TAU, 24, SpriteFactory.PALETTE["N"], 2.0)
-	if body_tex != null:
-		if party > 1:
-			draw_texture_rect(body_tex, SpriteFactory.rect_centered(body_tex, PARTNER_OFFSET), false)
-		draw_texture_rect(body_tex, SpriteFactory.rect_centered(body_tex, Vector2.ZERO), false)
+		draw_arc(Vector2.ZERO, SELECT_RADIUS if party == 1 else PAIR_SELECT_RADIUS, 0.0, TAU, 24, SpriteFactory.PALETTE["N"], 2.0)
+	for i in range(bodies.size() - 1, -1, -1):
+		bodies[i].draw(self, PAIR_OFFSETS[i] if party > 1 else Vector2.ZERO)
 	if state == State.WALKING:
 		return
 	if _shows_patience():

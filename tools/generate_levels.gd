@@ -13,7 +13,8 @@ extends SceneTree
 #   venues.<id>.keep: cuántos niveles del principio están hechos a mano y no se tocan
 #   venues.<id>.level: datos propios de la zona (mesas, paciencia...)
 #   venues.<id>.customer: datos de cada cliente. "choices" elige al azar entre
-#     las opciones [from, to) de la lista; "chance" es la probabilidad de true.
+#     las opciones [from, to) de la lista; "chance" es la probabilidad de que
+#     lleve ese dato, con el valor "value" (true si no se dice).
 #
 # Uso (desde la carpeta del proyecto). Primero cada zona, que se pueden lanzar a
 # la vez, y al final se juntan:
@@ -149,7 +150,7 @@ func _pick_customers(rng: RandomNumberGenerator, fields: Dictionary, i: int) -> 
 			var rule: Dictionary = fields[field]
 			if rule.has("chance"):
 				if rng.randf() < float(rule["chance"][i]):
-					c[field] = true
+					c[field] = rule.get("value", true)
 			else:
 				var from: int = int(rule["from"][i]) if rule.has("from") else 0
 				c[field] = rule["choices"][rng.randi_range(from, int(rule["to"][i]) - 1)]

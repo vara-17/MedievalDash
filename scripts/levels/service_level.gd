@@ -31,12 +31,15 @@ var staff: Staff
 # Clientes del nivel que aún no han entrado, en orden de llegada.
 var pending: Array = []
 var spawned: int = 0
+# Personas que han llegado (un grupo cuenta como 2); decide el aspecto de cada una.
+var people_seen: int = 0
 var elapsed: float = 0.0
 
 
 func _ready() -> void:
 	staff = _create_staff()
 	staff.position = _staff_start()
+	staff.action_added.connect(sound.emit.bind("tap"))
 	add_child(staff)
 	_create_stations()
 
@@ -48,6 +51,8 @@ func _setup() -> void:
 	pending = config["customers"].duplicate()
 	pending.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["at"]) < float(b["at"]))
 	spawned = 0
+	# Cada nivel empieza por un punto distinto de la mezcla de gente del escenario.
+	people_seen = number
 	elapsed = 0.0
 	_create_racks()
 	_setup_stations()
@@ -95,18 +100,23 @@ func _spawn_customer(data: Dictionary) -> void:
 	c.party = int(data.get("party", 1))
 	c.color = Color.from_hsv(fmod(spawned * HUE_STEP, 1.0), 0.5, 1.0)
 	spawned += 1
+	for i in c.party:
+		c.people.append(Folk.pick(str(venue["id"]), people_seen))
+		people_seen += 1
 	c.position = DOOR_POS
 	c.queue_pos = QUEUE_SLOTS[queue.size()]
 	var queue_patience := float(config["queue_patience"])
 	c.max_patience = queue_patience
 	c.patience = queue_patience
 	c.left.connect(_on_customer_left)
+	c.called.connect(sound.emit.bind("call"))
 	add_child(c)
 	queue.append(c)
 	customers.append(c)
 
 
 func _on_customer_left(c: ServiceCustomer, paid: bool) -> void:
+	sound.emit("coin" if paid else "angry")
 	staff.cancel_actions_about(c)
 	_forget_customer(c)
 	_on_customer_gone(c, paid)
@@ -125,10 +135,11 @@ func _on_tap(p: Vector2) -> void:
 	if BTN_CANCEL.has_point(p):
 		staff.clear_actions()
 		_deselect()
+		sound.emit("click")
 		return
 	for r in racks:
 		if r.contains_point(p):
-			staff.add_action(r.staff_position(), _take_from_rack.bind(r))
+			staff.add_action(r.staff_position(), _reach_rack.bind(r))
 			return
 	if _tap_station(p):
 		return
@@ -163,7 +174,13 @@ func _try_serve(c: ServiceCustomer) -> void:
 		_serve(c)
 
 
+func _reach_rack(r: Rack) -> void:
+	if _take_from_rack(r):
+		sound.emit("pickup")
+
+
 func _select(c: ServiceCustomer) -> void:
+	sound.emit("select")
 	if selected == c:
 		_deselect()
 		return
@@ -185,6 +202,7 @@ func _send_selected_to(s: Spot) -> void:
 	s.customer = c
 	c.go_to_spot(s)
 	selected = null
+	sound.emit("seat")
 
 
 func _draw_scene() -> void:
@@ -227,9 +245,9 @@ func _rack_label(item: String) -> String:
 	return str(venue["items"][item]["name"])
 
 
-# Quien atiende ha llegado a un estante.
-func _take_from_rack(_r: Rack) -> void:
-	pass
+# Quien atiende ha llegado a un estante. Devuelve si ha cogido algo.
+func _take_from_rack(_r: Rack) -> bool:
+	return false
 
 
 # Ajusta los puestos al nivel, al empezar.

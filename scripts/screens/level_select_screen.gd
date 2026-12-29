@@ -8,8 +8,10 @@ extends Node2D
 
 signal back_pressed
 signal level_pressed(index: int)
+signal guide_pressed
 
 const BTN_BACK := Rect2(8, 8, 90, 30)
+const BTN_GUIDE := Rect2(8, 46, 90, 36)
 const SIGN := Rect2(110, 8, 420, 76)
 const TOTAL_BOARD := Rect2(536, 8, 96, 30)
 # Dónde va el marcador de energía, que pone node_2d.gd.
@@ -50,6 +52,9 @@ func handle_tap(p: Vector2) -> void:
 	if BTN_BACK.has_point(p):
 		back_pressed.emit()
 		return
+	if BTN_GUIDE.has_point(p):
+		guide_pressed.emit()
+		return
 	for i in venue["levels"].size():
 		if _button_rect(i).has_point(p) and VenueCatalog.is_level_unlocked(venues, venue_index, i, save):
 			level_pressed.emit(i)
@@ -74,6 +79,7 @@ func _draw() -> void:
 	UiDraw.text(self, Vector2(SIGN.position.x, 48), str(venue["name"]), UiDraw.HUGE, palette["Y"], HORIZONTAL_ALIGNMENT_CENTER, SIGN.size.x)
 	UiDraw.text(self, Vector2(SIGN.position.x, 73), "%s · Elige un nivel" % venue["goal"], UiDraw.SMALL, palette["W"], HORIZONTAL_ALIGNMENT_CENTER, SIGN.size.x)
 	UiDraw.wood_button(self, BTN_BACK, "‹ Mapa")
+	UiDraw.wood_button(self, BTN_GUIDE, "Ayuda")
 	UiDraw.board(self, TOTAL_BOARD)
 	UiDraw.small_star(self, TOTAL_BOARD.position + Vector2(18, 15), true)
 	UiDraw.text(self, TOTAL_BOARD.position + Vector2(32, 22), str(VenueCatalog.earned_stars(venues, save)), UiDraw.MEDIUM, palette["W"])

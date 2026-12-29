@@ -1,0 +1,14 @@
+{
+  "music_db": -9,
+  "music_quiet_db": -19,
+  "sfx_db": -4,
+  "sfx_extra_db": {
+    "tap": -9,
+    "pickup": -6,
+    "seat": -3,
+    "select": -3,
+    "order": -3,
+    "tick": -3,
+    "angry": -3
+  }
+}

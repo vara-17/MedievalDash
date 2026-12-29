@@ -8,6 +8,8 @@ extends Node2D
 signal menu_pressed
 signal retry_pressed
 signal next_pressed
+# Ha aparecido la estrella número "count".
+signal star_shown(count: int)
 
 const PANEL := Rect2(140, 44, 360, 272)
 const STAR_Y := 160.0
@@ -52,6 +54,7 @@ func _process(delta: float) -> void:
 	if star_timer <= 0.0:
 		shown_stars += 1
 		star_timer = STAR_DELAY
+		star_shown.emit(shown_stars)
 		queue_redraw()
 
 
@@ -67,7 +70,7 @@ func handle_tap(p: Vector2) -> void:
 func _draw() -> void:
 	var palette := SpriteFactory.PALETTE
 	var font := ThemeDB.fallback_font
-	draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, 0.6))
+	UiDraw.dim_screen(self)
 	UiDraw.parchment(self, PANEL)
 	var title := "¡Nivel superado!" if stars > 0 else "Nivel fallido"
 	var x := PANEL.position.x

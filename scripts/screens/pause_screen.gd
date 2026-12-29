@@ -12,6 +12,8 @@ const PANEL := Rect2(200, 50, 240, 260)
 const BTN_RESUME := Rect2(240, 140, 160, 36)
 const BTN_RETRY := Rect2(240, 188, 160, 36)
 const BTN_QUIT := Rect2(240, 236, 160, 36)
+# Dónde van los botones de sonido, que pone node_2d.gd.
+const SOUND_POS := Vector2(283, 320)
 
 var level_name: String = ""
 
@@ -37,7 +39,7 @@ func handle_tap(p: Vector2) -> void:
 func _draw() -> void:
 	var palette := SpriteFactory.PALETTE
 	var font := ThemeDB.fallback_font
-	draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, 0.6))
+	UiDraw.dim_screen(self)
 	UiDraw.parchment(self, PANEL)
 	draw_string(font, Vector2(PANEL.position.x, 98), "Pausa", HORIZONTAL_ALIGNMENT_CENTER, PANEL.size.x, UiDraw.LARGE, palette["B"])
 	draw_string(font, Vector2(PANEL.position.x, 122), level_name, HORIZONTAL_ALIGNMENT_CENTER, PANEL.size.x, UiDraw.SMALL, palette["D"])

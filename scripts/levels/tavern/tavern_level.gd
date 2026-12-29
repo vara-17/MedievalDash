@@ -23,6 +23,7 @@ func _create_staff() -> Staff:
 func _create_stations() -> void:
 	kitchen = Kitchen.new()
 	kitchen.position = KITCHEN_POS
+	kitchen.dish_ready.connect(sound.emit.bind("ready"))
 	add_child(kitchen)
 
 
@@ -52,6 +53,8 @@ func _pick_up_dish() -> void:
 	var waiter := staff as Waiter
 	if waiter.carrying == null:
 		waiter.carrying = kitchen.take_ready()
+		if waiter.carrying != null:
+			sound.emit("pickup")
 
 
 func _serve(c: ServiceCustomer) -> void:
@@ -61,10 +64,12 @@ func _serve(c: ServiceCustomer) -> void:
 		TavernCustomer.Step.SEATED:
 			tc.take_order()
 			kitchen.add_order(tc)
+			sound.emit("order")
 		TavernCustomer.Step.ORDERED:
 			if waiter.carrying == tc:
 				waiter.carrying = null
 				tc.serve()
+				sound.emit("serve")
 		TavernCustomer.Step.PAYING:
 			tc.pay()
 

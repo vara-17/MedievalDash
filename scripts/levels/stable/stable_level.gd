@@ -57,8 +57,9 @@ func _price_of(needs: Array) -> int:
 	return total
 
 
-func _take_from_rack(r: Rack) -> void:
+func _take_from_rack(r: Rack) -> bool:
 	(staff as Groom).carrying = r.item
+	return true
 
 
 # En la cuadra: darle al caballo lo que pide o cobrar al dueño.
@@ -77,6 +78,9 @@ func _serve(c: ServiceCustomer) -> void:
 	rider.give(seconds)
 	if item.get("work", false):
 		staff.work(seconds, Callable())
+		sound.emit("work")
+	else:
+		sound.emit("serve")
 
 
 func _on_customer_gone(c: ServiceCustomer, paid: bool) -> void:
